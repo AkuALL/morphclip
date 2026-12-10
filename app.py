@@ -13,16 +13,23 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-import open_clip
-import pandas as pd
-import streamlit as st
-import torch
-from PIL import Image, ImageOps
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
+import numpy as np  # noqa: E402
+import open_clip  # noqa: E402
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+import torch  # noqa: E402
+from PIL import Image, ImageOps  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from asset_store import (  # noqa: E402
+    CURATED_SAMPLES,
+    ThumbnailStore,
+    resolve_catalog_assets,
+)
 from caption_editor import DEFAULT_GEMINI_MODEL, GeminiCaptionEditor  # noqa: E402
 from retrieval_engine import (  # noqa: E402
     HAS_FAISS,
@@ -32,95 +39,13 @@ from retrieval_engine import (  # noqa: E402
     normalize_vec,
 )
 
-os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
+DEPLOY_ASSETS_DIR = PROJECT_ROOT / "deploy_assets"
 
 _MODEL_NAME = "ViT-B-32"
 _PRETRAINED_TAG = "laion2b_s34b_b79k"
 _DEFAULT_LAMBDA = 1.0
 _RRF_K = 60
-
-CURATED_SAMPLES = [
-    {
-        "label": "Silverback Gorilla Standing",
-        "image_id": "dev-327-3-img1",
-        "default_prompt": "Make him sit with his mouth open looking to the right",
-        "domain": "real_life",
-    },
-    {
-        "label": "Grey Shaggy Dog on Couch",
-        "image_id": "dev-37-0-img0",
-        "default_prompt": "Show the dog sitting in the snow instead of on top of a person on a couch.",
-        "domain": "real_life",
-    },
-    {
-        "label": "Blue Jay on Autumn Leaves",
-        "image_id": "dev-366-2-img0",
-        "default_prompt": "Zoom out and have the bird facing the camera a little more.",
-        "domain": "real_life",
-    },
-    {
-        "label": "Three Vintage Glass Bottles",
-        "image_id": "dev-1028-1-img1",
-        "default_prompt": "Increase the number of bottles to 10",
-        "domain": "real_life",
-    },
-    {
-        "label": "Border Terrier Dog (White Background)",
-        "image_id": "dev-274-3-img0",
-        "default_prompt": "Tilt the dog's head.",
-        "domain": "real_life",
-    },
-    {
-        "label": "Rainbow Lorikeet on Branch",
-        "image_id": "dev-351-1-img1",
-        "default_prompt": "Change the angle and add foliage in the background.",
-        "domain": "real_life",
-    },
-    {
-        "label": "Dior Cologne Bottle & Box",
-        "image_id": "dev-897-2-img0",
-        "default_prompt": "Show the different shapes of containers lined up.",
-        "domain": "real_life",
-    },
-    {
-        "label": "Husky Sled Team in Snow",
-        "image_id": "dev-537-2-img0",
-        "default_prompt": "Add mountains in the background and change the number of dogs to nine",
-        "domain": "real_life",
-    },
-    {
-        "label": "Yellow Graphic T-Shirt",
-        "image_id": "B002AH1PSC",
-        "default_prompt": "Make it a black t-shirt with a green and white logo",
-        "domain": "fashion",
-    },
-    {
-        "label": "Red Striped Dress Shirt with Tie",
-        "image_id": "B008K644U8",
-        "default_prompt": "Change to a green, black, and grey plaid shirt with a navy tie",
-        "domain": "fashion",
-    },
-    {
-        "label": "Peach Palm Tree Hawaiian Shirt",
-        "image_id": "B00EFZ786K",
-        "default_prompt": "Make it blue with white palm trees",
-        "domain": "fashion",
-    },
-    {
-        "label": "Black Short-Sleeve Work Shirt",
-        "image_id": "B006SHCSEU",
-        "default_prompt": "Make it a casual blue t-shirt with a logo",
-        "domain": "fashion",
-    },
-    {
-        "label": "Blue Long-Sleeve Henley",
-        "image_id": "B007Y2VXGW",
-        "default_prompt": "Make it darker blue with short sleeves and no collar",
-        "domain": "fashion",
-    },
-]
 
 st.set_page_config(
     page_title="MorphCLIP",
@@ -152,7 +77,7 @@ html, body, [class*="css"], .stApp {
 }
 
 /* Hide noisy Streamlit chrome while preserving sidebar toggle */
-#MainMenu, footer, [data-testid="stDeployButton"] { display: none !important; }
+#MainMenu, footer, [data-testid="stDeployButton"], [data-testid="stAppDeployButton"], .stAppDeployButton, [data-testid="stBaseButton-header"] { display: none !important; }
 header[data-testid="stHeader"] {
     background: transparent !important;
     height: 2.5rem;
@@ -432,28 +357,57 @@ section[data-testid="stSidebar"] p {
 """
 
 
-def _available_sources() -> list[dict[str, object]]:
-    """Detect all precomputed OpenCLIP ViT-B/32 galleries on disk to merge into one index."""
+def _get_assets_repo() -> str | None:
+    repo = os.getenv("MORPHCLIP_ASSETS_REPO", "").strip()
+    if repo:
+        return repo
+    try:
+        secret_repo = st.secrets.get("MORPHCLIP_ASSETS_REPO", "")
+        return str(secret_repo).strip() or None
+    except Exception:
+        return None
+
+
+def _get_secret_gemini_key() -> str | None:
+    try:
+        key = st.secrets.get("GEMINI_API_KEY", "")
+        return str(key).strip() or None
+    except Exception:
+        return None
+
+
+def _available_sources(assets_repo: str | None) -> list[dict[str, object]]:
+    """Detect all precomputed OpenCLIP ViT-B/32 galleries on disk or HF Hub."""
     sources: list[dict[str, object]] = []
     cirr_idx = ARTIFACTS_DIR / "cirr_50k_index.csv"
     cirr_emb = ARTIFACTS_DIR / "cirr_50k_vit_b_32_embeddings.npy"
-    if cirr_idx.is_file() and cirr_emb.is_file():
+    if cirr_idx.is_file() and (cirr_emb.is_file() or bool(assets_repo)):
         sources.append(
             {
+                "key": "cirr_50k",
                 "tag": "CIRR + COCO",
                 "index_csv": cirr_idx,
                 "emb_npy": cirr_emb,
+                "thumbs_candidates": (
+                    str(ARTIFACTS_DIR / "cirr_50k_thumbs.sqlite"),
+                    str(DEPLOY_ASSETS_DIR / "cirr_50k_thumbs.sqlite"),
+                ),
             }
         )
 
     fiq_idx = ARTIFACTS_DIR / "gallery_index.csv"
     fiq_emb = ARTIFACTS_DIR / "gallery_embeddings.npy"
-    if fiq_idx.is_file() and fiq_emb.is_file():
+    if fiq_idx.is_file() and (fiq_emb.is_file() or bool(assets_repo)):
         sources.append(
             {
+                "key": "fashioniq_shirt",
                 "tag": "FashionIQ",
                 "index_csv": fiq_idx,
                 "emb_npy": fiq_emb,
+                "thumbs_candidates": (
+                    str(ARTIFACTS_DIR / "fashioniq_thumbs.sqlite"),
+                    str(DEPLOY_ASSETS_DIR / "fashioniq_thumbs.sqlite"),
+                ),
             }
         )
     return sources
@@ -475,13 +429,30 @@ def _load_clip():
 
 @st.cache_resource(show_spinner="Loading unified catalog")
 def _load_unified_catalog(
-    source_specs: tuple[tuple[str, str], ...],
-) -> tuple[pd.DataFrame, VectorSearchIndex]:
+    source_specs: tuple[tuple[str, str, str, tuple[str, ...]], ...],
+    assets_repo: str | None,
+) -> tuple[pd.DataFrame, VectorSearchIndex, ThumbnailStore]:
     dfs: list[pd.DataFrame] = []
     embs: list[np.ndarray] = []
-    for index_csv_str, emb_npy_str in source_specs:
+    sqlite_slices: list[tuple[int, int, Path]] = []
+    offset = 0
+
+    for key, index_csv_str, emb_npy_str, thumbs_candidates in source_specs:
         df = pd.read_csv(index_csv_str)[["image_id", "image_path"]].copy()
-        emb = np.load(emb_npy_str).astype(np.float32)
+        first_rel = str(df.iloc[0]["image_path"]) if not df.empty else ""
+        sample_local = (PROJECT_ROOT / first_rel) if first_rel else None
+
+        resolved_emb, resolved_thumbs = resolve_catalog_assets(
+            catalog_key=key,
+            emb_local=Path(emb_npy_str),
+            thumbs_local_candidates=[Path(p) for p in thumbs_candidates],
+            sample_image_local=sample_local,
+            assets_repo=assets_repo,
+        )
+        emb = np.load(resolved_emb).astype(np.float32)
+        if resolved_thumbs is not None:
+            sqlite_slices.append((offset, offset + len(df), resolved_thumbs))
+        offset += len(df)
         dfs.append(df)
         embs.append(emb)
 
@@ -490,17 +461,27 @@ def _load_unified_catalog(
     unified_emb = np.ascontiguousarray(np.vstack(embs), dtype=np.float32)
     backend = "faiss" if HAS_FAISS else "numpy"
     vidx = VectorSearchIndex(unified_emb, backend=backend)
-    return unified_df, vidx
+
+    idx_to_relpath = {
+        int(row["gallery_idx"]): str(row["image_path"])
+        for _, row in unified_df.iterrows()
+    }
+    thumb_store = ThumbnailStore(
+        project_root=PROJECT_ROOT,
+        idx_to_relpath=idx_to_relpath,
+        sqlite_slices=sqlite_slices,
+    )
+    return unified_df, vidx, thumb_store
 
 
 @st.cache_data(show_spinner=False, max_entries=400)
-def _thumb_b64_from_path(path_str: str, size: tuple[int, int] = (400, 300)) -> str:
-    """Return a uniformly cropped JPEG data URI for clean contact-sheet framing."""
-    with Image.open(path_str) as im:
-        cropped = ImageOps.fit(im.convert("RGB"), size, method=Image.Resampling.LANCZOS)
-        buf = io.BytesIO()
-        cropped.save(buf, format="JPEG", quality=86)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+def _get_thumb_b64(
+    gallery_idx: int,
+    compact: bool,
+    _store: ThumbnailStore,
+) -> str:
+    """Return a cached JPEG data URI for a gallery item."""
+    return _store.get_thumb_data_uri(gallery_idx, compact=compact)
 
 
 def _thumb_b64_from_pil(im: Image.Image, size: tuple[int, int] = (480, 360)) -> str:
@@ -573,14 +554,13 @@ def _run_search(
 
 def _render_contact_sheet(
     gallery_indices: list[int],
-    idx_to_path: dict[int, Path],
+    thumb_store: ThumbnailStore,
     compact: bool = False,
 ) -> str:
     grid_cls = "mc-grid-compact" if compact else "mc-grid"
-    thumb_size = (260, 195) if compact else (400, 300)
     cards = []
     for rank, g_idx in enumerate(gallery_indices, start=1):
-        src = _thumb_b64_from_path(str(idx_to_path[g_idx]), size=thumb_size)
+        src = _get_thumb_b64(int(g_idx), compact, thumb_store)
         cards.append(
             f'<div class="mc-frame">'
             f'<img src="{src}" alt="Frame {rank:02d}" loading="lazy" />'
@@ -593,7 +573,8 @@ def _render_contact_sheet(
 def main() -> None:
     st.markdown(_CSS, unsafe_allow_html=True)
 
-    sources = _available_sources()
+    assets_repo = _get_assets_repo()
+    sources = _available_sources(assets_repo)
     if not sources:
         st.error("No gallery artifacts found in artifacts/. Run src/extract_gallery.py first.")
         return
@@ -607,19 +588,23 @@ def main() -> None:
             manual_key = st.text_input(
                 "Gemini API key",
                 type="password",
-                placeholder="Reads from .env by default",
+                placeholder="Optional (uses server key by default)",
             )
 
-    source_specs = tuple((str(s["index_csv"]), str(s["emb_npy"])) for s in sources)
-    catalog_df, vidx = _load_unified_catalog(source_specs)
+    source_specs = tuple(
+        (
+            str(s["key"]),
+            str(s["index_csv"]),
+            str(s["emb_npy"]),
+            tuple(str(p) for p in s["thumbs_candidates"]),
+        )
+        for s in sources
+    )
+    catalog_df, vidx, thumb_store = _load_unified_catalog(source_specs, assets_repo)
     tag_label = " + ".join(str(s["tag"]) for s in sources)
 
     id_to_idx = dict(zip(catalog_df["image_id"], catalog_df["gallery_idx"]))
     idx_to_id = dict(zip(catalog_df["gallery_idx"], catalog_df["image_id"]))
-    idx_to_path = {
-        int(row["gallery_idx"]): PROJECT_ROOT / row["image_path"]
-        for _, row in catalog_df.iterrows()
-    }
 
     st.markdown(
         f'<div class="mc-topbar">'
@@ -647,8 +632,7 @@ def main() -> None:
             selected_sample = next(s for s in samples if s["label"] == chosen_label)
             ref_id_str = selected_sample["image_id"]
             exclude_idx = int(id_to_idx[ref_id_str])
-            with Image.open(idx_to_path[exclude_idx]) as im:
-                ref_pil = im.convert("RGB")
+            ref_pil = thumb_store.get_sample_pil(ref_id_str, exclude_idx)
         else:
             uploaded = st.file_uploader("Reference image", type=["png", "jpg", "jpeg"])
             if uploaded is not None:
@@ -692,10 +676,11 @@ def main() -> None:
         if active_domain == "real_life"
         else ARTIFACTS_DIR / "caption_cache_unified.json"
     )
+    resolved_api_key = manual_key.strip() or _get_secret_gemini_key()
     editor = GeminiCaptionEditor(
         cache_path=cache_file,
         model_name=DEFAULT_GEMINI_MODEL,
-        api_key=manual_key.strip() or None,
+        api_key=resolved_api_key,
     )
 
     t_cap0 = time.perf_counter()
@@ -726,7 +711,7 @@ def main() -> None:
 
     with tab_results:
         st.markdown(
-            _render_contact_sheet([int(item["gallery_idx"]) for item in top_items], idx_to_path),
+            _render_contact_sheet([int(item["gallery_idx"]) for item in top_items], thumb_store),
             unsafe_allow_html=True,
         )
 
@@ -801,13 +786,13 @@ def main() -> None:
         with col_path_a:
             st.markdown('<div class="mc-path-label">Path A &middot; Auto edited caption</div>', unsafe_allow_html=True)
             st.markdown(
-                _render_contact_sheet([int(i) for i in search_out["top_a"][:5]], idx_to_path, compact=True),
+                _render_contact_sheet([int(i) for i in search_out["top_a"][:5]], thumb_store, compact=True),
                 unsafe_allow_html=True,
             )
         with col_path_b:
             st.markdown('<div class="mc-path-label">Path B &middot; Delta-text composition</div>', unsafe_allow_html=True)
             st.markdown(
-                _render_contact_sheet([int(i) for i in search_out["top_b"][:5]], idx_to_path, compact=True),
+                _render_contact_sheet([int(i) for i in search_out["top_b"][:5]], thumb_store, compact=True),
                 unsafe_allow_html=True,
             )
 

@@ -82,11 +82,15 @@ class GeminiCaptionEditor:
                 self._cache = {}
 
     def _save_cache(self) -> None:
-        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = self.cache_path.with_suffix(".tmp")
-        with tmp_path.open("w", encoding="utf-8") as f:
-            json.dump(self._cache, f, indent=2, ensure_ascii=False)
-        tmp_path.replace(self.cache_path)
+        try:
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = self.cache_path.with_suffix(".tmp")
+            with tmp_path.open("w", encoding="utf-8") as f:
+                json.dump(self._cache, f, indent=2, ensure_ascii=False)
+            tmp_path.replace(self.cache_path)
+        except OSError:
+            # Read-only or ephemeral container filesystems keep cache in memory for the session
+            pass
 
     def _get_client(self):
         if self._client is None:

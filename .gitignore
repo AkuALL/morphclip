@@ -21,7 +21,9 @@ data/*.tar.gz
 # --- Large Reproducible Artifacts (Embeddings & FAISS Indexes) ---
 artifacts/*.faiss
 artifacts/*.npy
+artifacts/*.sqlite
 artifacts/*.tmp
+deploy_assets/
 
 # --- Internal Planning Notes ---
 Handoff.md

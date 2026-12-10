@@ -1,6 +1,8 @@
-# WISER-Inspired Composed Image Retrieval: Training-Free Dual-Path CLIP with Gemini Auto-Editing & Adaptive Fusion
+# MorphCLIP: Training-Free Composed Image Retrieval at 50K Scale via VLM Auto-Editing & Adaptive Dual-Path Fusion
 
 A **training-free**, end-to-end **Zero-Shot Composed Image Retrieval (CIR)** engine built on frozen **OpenCLIP (`ViT-B/32`, `laion2b_s34b_b79k`)**, **Gemini 2.5 Flash** automated visual caption editing, **FAISS (`IndexFlatIP`)**, and two problem-driven algorithmic improvements (**Delta-Text Composition** and **Confidence-Weighted Adaptive RRF**), benchmarked from **6,346** fashion products up to **50,000 real-world images** on a single consumer laptop GPU.
+
+![MorphCLIP Live Demo](figures/demo.gif)
 
 ---
 
@@ -29,7 +31,7 @@ Traditional CIR systems require training custom multimodal fusion networks on la
 - **Scale-Up to 50,000 Real-Life Images:** Expands from a 6,346-image fashion validation set (`v1`) to a **50,000-image open-domain catalog** combining **CIRR** (21,551 real-world images) and **MS COCO `test2017`** distractors (28,449 images).
 - **Problem-Driven Algorithmic Fixes:** Diagnoses two failure modes in `v1` (*Reference-Image Dominance* and *Negative Fusion Trade-Off*) and resolves them in `v2` via **Delta-Text Composition** and **Confidence-Weighted Adaptive Reciprocal Rank Fusion (Adaptive RRF)**.
 - **Key Empirical Discovery (*Scale-Dependent Fusion Crossover*):** At 2.3K images, text-only retrieval (**Auto Edited Caption**) wins; when scaled **20× to 50,000 images**, text-only retrieval suffers from semantic collisions against COCO distractors, and **Adaptive Dual-Path Fusion overtakes every single-path method and equal-weight fusion** (`9.0%` R@1, `0.1730` MRR).
-- **Interactive Demo & Engineering Rigor:** Multi-catalog Streamlit app (`app.py`) with separate **Results** and **Details & Interpretation** tabs + `7/7` passing `pytest` unit tests.
+- **Interactive Demo & Engineering Rigor:** Unified **56,346-image** Streamlit app (`app.py`) with clean **Results** and **Details** tabs + `7/7` passing `pytest` unit tests.
 
 ---
 
@@ -197,6 +199,8 @@ All v2 experiments ran on **NVIDIA GeForce RTX 4050 Laptop GPU** (`PyTorch 2.6.0
 | **CIRR + COCO (50K)** | Equal-Weight Dual-Path RRF | 8.5 ±3.8 | 25.5 ±6.3 | 32.0 ±6.5 | **59.0** ±6.5 | 0.1702 ±0.040 | **264.5** | **28.5** | — | — | — |
 | **CIRR + COCO (50K)** | **Adaptive Dual-Path RRF** | **9.0** ±3.8 | 25.5 ±6.0 | 32.5 ±6.5 | 57.0 ±7.0 | **0.1730** ±0.041 | 269.8 | 32.0 | — | — | — |
 
+![MorphCLIP 50K Summary](figures/morphclip_50k_summary.png)
+
 ![CIRR Val Comparison](figures/cirr_val_comparison_vit_b_32.png)
 
 ![CIRR 50K Scaling and FAISS Latency](figures/cirr_50k_scaling_vit_b_32.png)
@@ -275,15 +279,18 @@ The original `v1` study established the anti-leakage methodology, exposed **Refe
 
 ---
 
-## 8. Interactive Demo (`app.py`) — Black-Box Search & Details Tabs
+## 8. Interactive Demo (`app.py`) — Unified 56K Black-Box Search & Details Tabs
 
-Launch the Streamlit interface to test live queries against both catalogs (**50K Real-Life Objects** and **6.3K Fashion Shirts**), using either curated samples or **any uploaded image**:
+Launch the Streamlit interface to run live queries against a single unified **56,346-image** FAISS index (**50,000 CIRR + COCO** real-world photos merged with **6,346 FashionIQ** catalog items), using either curated samples or **any uploaded image**:
 
-- **`Results` Tab (Black-Box Experience):** Clean visual search grid showing the Top-K matching images immediately without technical clutter.
-- **`Details & Interpretation` Tab:**
-  - Displays real-time adaptive fusion weights `(w_A, w_B)`, path confidences `(conf_A, conf_B)`, and a plain-English interpretation of why the engine trusted Path A vs Path B.
-  - Displays auto-generated `reference_caption` and `edited_caption` (with cache vs live Gemini indicator) and CLIP + FAISS latency.
-  - Includes a per-result rank breakdown table (`Final Rank`, `Path A Rank`, `Path B Rank`, `Fused RRF Score`) and side-by-side Top-5 comparisons for **Auto Edited Caption** vs **Delta-Text Composition**.
+- **`Results` Tab (Black-Box Experience):** Quiet light-table contact sheet showing the Top-K matching images immediately without technical clutter.
+- **`Details` Tab:**
+  - Displays adaptive fusion weights (`Path A` vs `Path B`), confidence scores, retrieval latency (CLIP + FAISS), and caption source.
+  - Shows a visual fusion balance bar with a plain-English interpretation, auto-generated `Reference caption` and `Edited caption`, a per-result `Rank breakdown` table, and side-by-side `Single-path top 5` contact sheets (**Auto edited caption** vs **Delta-text composition**).
+
+![MorphCLIP Results Tab](figures/demo_results.png)
+
+![MorphCLIP Details Tab](figures/demo_details.png)
 
 ---
 
@@ -291,6 +298,8 @@ Launch the Streamlit interface to test live queries against both catalogs (**50K
 
 ```text
 WISER-Inspired-CLIP/
+├── .streamlit/
+│   └── config.toml                                # Light graphite editorial Streamlit theme
 ├── artifacts/
 │   ├── caption_cache_cirr.json                  # Persistent Gemini JSON caption cache (200 CIRR queries)
 │   ├── cirr_50k_index.csv                       # Contiguous 50K gallery index (2.3K + 19.2K + 28.4K COCO)
@@ -308,11 +317,15 @@ WISER-Inspired-CLIP/
 │   ├── cirr_queries.csv                         # 300 deterministically sampled CIRR val queries
 │   └── queries.csv                              # v1 30 leak-free FashionIQ queries
 ├── figures/
-│   ├── cirr_val_comparison_vit_b_32.png         # v2 CIRR Val Recall@K (±95% CI) & R_subset@K
-│   ├── cirr_50k_scaling_vit_b_32.png            # v2 2.3K→50K scaling curve & FAISS latency
-│   ├── method_comparison.png                    # v1 comparison & lambda ablation
-│   ├── retrieval_examples.png                   # v1 Top-5 retrieval examples
-│   └── failure_analysis.png                     # v1 error cases
+│   ├── demo.gif                                   # End-to-end MorphCLIP UI recording (9.7s)
+│   ├── demo_results.png                           # Results contact-sheet screenshot (56.3K index)
+│   ├── demo_details.png                           # Details tab screenshot (weights, balance bar, captions)
+│   ├── morphclip_50k_summary.png                  # 50K Recall@1 & MRR horizontal summary card
+│   ├── cirr_val_comparison_vit_b_32.png           # v2 CIRR Val Recall@K (±95% CI) & R_subset@K
+│   ├── cirr_50k_scaling_vit_b_32.png              # v2 2.3K→50K crossover curve & FAISS latency
+│   ├── method_comparison.png                      # v1 comparison & lambda ablation
+│   ├── retrieval_examples.png                     # v1 Top-5 retrieval examples
+│   └── failure_analysis.png                       # v1 error cases
 ├── notebooks/
 │   └── WISER_Inspired_Dual_Path_CLIP.ipynb      # v1 exploratory notebook
 ├── results/
@@ -336,7 +349,7 @@ WISER-Inspired-CLIP/
 ├── tests/
 │   └── test_retrieval_engine.py                 # 7 pytest unit tests (delta, adaptive RRF, FAISS, CI)
 ├── .env.example                                 # Template for GEMINI_API_KEY
-├── app.py                                       # Multi-catalog Streamlit app (Results + Details & Interpretation tabs)
+├── app.py                                       # Unified 56.3K Streamlit app (Results + Details tabs)
 ├── requirements.txt
 └── README.md
 ```

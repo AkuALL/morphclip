@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+open_clip_torch
+huggingface_hub
+pillow
+numpy
+pandas
+streamlit>=1.45.0
+faiss-cpu
+google-genai
+python-dotenv
