@@ -6,6 +6,7 @@ Quiet light-table UI with a black-box Results contact sheet and a separate Detai
 from __future__ import annotations
 
 import base64
+import gc
 import html
 import io
 import os
@@ -41,6 +42,7 @@ from retrieval_engine import (  # noqa: E402
 
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 DEPLOY_ASSETS_DIR = PROJECT_ROOT / "deploy_assets"
+DEFAULT_ASSETS_REPO = "Alrivaldi/morphclip-assets"
 
 _MODEL_NAME = "ViT-B-32"
 _PRETRAINED_TAG = "laion2b_s34b_b79k"
@@ -363,9 +365,12 @@ def _get_assets_repo() -> str | None:
         return repo
     try:
         secret_repo = st.secrets.get("MORPHCLIP_ASSETS_REPO", "")
-        return str(secret_repo).strip() or None
+        cleaned = str(secret_repo).strip()
+        if cleaned:
+            return cleaned
     except Exception:
-        return None
+        pass
+    return DEFAULT_ASSETS_REPO
 
 
 def _get_secret_gemini_key() -> str | None:
@@ -416,6 +421,8 @@ def _available_sources(assets_repo: str | None) -> list[dict[str, object]]:
 @st.cache_resource(show_spinner="Loading model")
 def _load_clip():
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cpu":
+        torch.set_num_threads(min(2, os.cpu_count() or 2))
     model, _, preprocess = open_clip.create_model_and_transforms(
         _MODEL_NAME, pretrained=_PRETRAINED_TAG, device=device
     )
@@ -424,21 +431,22 @@ def _load_clip():
     with torch.no_grad():
         _ = model.encode_image(torch.zeros((1, 3, 224, 224), device=device))
         _ = model.encode_text(tokenizer(["a photo"]).to(device))
+    gc.collect()
     return model, preprocess, tokenizer, device
 
 
-@st.cache_resource(show_spinner="Loading unified catalog")
+@st.cache_resource(show_spinner="Loading catalog (downloading assets on first launch)")
 def _load_unified_catalog(
     source_specs: tuple[tuple[str, str, str, tuple[str, ...]], ...],
     assets_repo: str | None,
-) -> tuple[pd.DataFrame, VectorSearchIndex, ThumbnailStore]:
-    dfs: list[pd.DataFrame] = []
-    embs: list[np.ndarray] = []
+) -> tuple[int, dict[str, int], dict[int, str], VectorSearchIndex, ThumbnailStore]:
+    resolved_sources: list[tuple[pd.DataFrame, Path, tuple[int, int]]] = []
     sqlite_slices: list[tuple[int, int, Path]] = []
-    offset = 0
+    total_rows = 0
+    dim = 0
 
     for key, index_csv_str, emb_npy_str, thumbs_candidates in source_specs:
-        df = pd.read_csv(index_csv_str)[["image_id", "image_path"]].copy()
+        df = pd.read_csv(index_csv_str, usecols=["image_id", "image_path"])
         first_rel = str(df.iloc[0]["image_path"]) if not df.empty else ""
         sample_local = (PROJECT_ROOT / first_rel) if first_rel else None
 
@@ -449,29 +457,46 @@ def _load_unified_catalog(
             sample_image_local=sample_local,
             assets_repo=assets_repo,
         )
-        emb = np.load(resolved_emb).astype(np.float32)
-        if resolved_thumbs is not None:
-            sqlite_slices.append((offset, offset + len(df), resolved_thumbs))
-        offset += len(df)
-        dfs.append(df)
-        embs.append(emb)
+        emb_shape = np.load(resolved_emb, mmap_mode="r").shape
+        n_rows, emb_dim = int(emb_shape[0]), int(emb_shape[1])
+        if len(df) != n_rows:
+            raise ValueError(f"Index/embedding row mismatch for {key}: {len(df)} vs {n_rows}")
+        if dim == 0:
+            dim = emb_dim
+        elif dim != emb_dim:
+            raise ValueError(f"Embedding dim mismatch for {key}: {emb_dim} vs {dim}")
 
-    unified_df = pd.concat(dfs, ignore_index=True)
-    unified_df["gallery_idx"] = np.arange(len(unified_df), dtype=np.int32)
-    unified_emb = np.ascontiguousarray(np.vstack(embs), dtype=np.float32)
-    backend = "faiss" if HAS_FAISS else "numpy"
+        if resolved_thumbs is not None:
+            sqlite_slices.append((total_rows, total_rows + n_rows, resolved_thumbs))
+        resolved_sources.append((df, resolved_emb, (total_rows, total_rows + n_rows)))
+        total_rows += n_rows
+
+    unified_emb = np.empty((total_rows, dim), dtype=np.float32)
+    all_ids: list[str] = []
+    all_paths: list[str] = []
+    for df, resolved_emb, (start, end) in resolved_sources:
+        emb_mmap = np.load(resolved_emb, mmap_mode="r")
+        unified_emb[start:end] = emb_mmap
+        del emb_mmap
+        all_ids.extend(df["image_id"].astype(str).tolist())
+        all_paths.extend(df["image_path"].astype(str).tolist())
+    resolved_sources.clear()
+    gc.collect()
+
+    use_faiss = HAS_FAISS and (torch.cuda.is_available() or os.getenv("MORPHCLIP_USE_FAISS", "0") == "1")
+    backend = "faiss" if use_faiss else "numpy"
     vidx = VectorSearchIndex(unified_emb, backend=backend)
 
-    idx_to_relpath = {
-        int(row["gallery_idx"]): str(row["image_path"])
-        for _, row in unified_df.iterrows()
-    }
+    id_to_idx = dict(zip(all_ids, range(total_rows)))
+    idx_to_id = dict(zip(range(total_rows), all_ids))
+    idx_to_relpath = dict(zip(range(total_rows), all_paths))
+
     thumb_store = ThumbnailStore(
         project_root=PROJECT_ROOT,
         idx_to_relpath=idx_to_relpath,
         sqlite_slices=sqlite_slices,
     )
-    return unified_df, vidx, thumb_store
+    return total_rows, id_to_idx, idx_to_id, vidx, thumb_store
 
 
 @st.cache_data(show_spinner=False, max_entries=400)
@@ -600,16 +625,13 @@ def main() -> None:
         )
         for s in sources
     )
-    catalog_df, vidx, thumb_store = _load_unified_catalog(source_specs, assets_repo)
+    n_images, id_to_idx, idx_to_id, vidx, thumb_store = _load_unified_catalog(source_specs, assets_repo)
     tag_label = " + ".join(str(s["tag"]) for s in sources)
-
-    id_to_idx = dict(zip(catalog_df["image_id"], catalog_df["gallery_idx"]))
-    idx_to_id = dict(zip(catalog_df["gallery_idx"], catalog_df["image_id"]))
 
     st.markdown(
         f'<div class="mc-topbar">'
         f'<div class="mc-wordmark">MorphCLIP</div>'
-        f'<div class="mc-meta">{len(catalog_df):,} images &middot; {html.escape(tag_label)}</div>'
+        f'<div class="mc-meta">{n_images:,} images &middot; {html.escape(tag_label)}</div>'
         f"</div>",
         unsafe_allow_html=True,
     )

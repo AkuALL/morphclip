@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
 open_clip_torch
@@ -5,15 +6,6 @@ huggingface_hub
 pillow
 numpy
 pandas
-matplotlib
-tqdm
-nbformat
-nbclient
-ipykernel
-jupyter
-streamlit
-faiss-cpu
+streamlit>=1.45.0
 google-genai
 python-dotenv
-pytest
-requests

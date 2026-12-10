@@ -1,0 +1,10 @@
+-r requirements.txt
+faiss-cpu
+matplotlib
+tqdm
+nbformat
+nbclient
+ipykernel
+jupyter
+pytest
+requests
