@@ -1,11 +1,13 @@
-"""Multi-Domain Composed Visual Search Engine (Streamlit App).
+"""MorphCLIP — Composed Visual Search (Streamlit App).
 
-Presents a clean black-box visual search experience by default in the **Results** tab,
-while separating weights, captions, rank breakdowns, and interpretations into **Details & Interpretation**.
+Quiet light-table UI with a black-box Results contact sheet and a separate Details tab.
 """
 
 from __future__ import annotations
 
+import base64
+import html
+import io
 import os
 import sys
 import time
@@ -16,7 +18,7 @@ import open_clip
 import pandas as pd
 import streamlit as st
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
@@ -111,10 +113,313 @@ CIRR_SAMPLES = [
 ]
 
 st.set_page_config(
-    page_title="Composed Visual Search",
-    page_icon="🔍",
+    page_title="MorphCLIP",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
+
+_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --raised: #f4f4f5;
+    --ink: #171717;
+    --ink-2: #525252;
+    --ink-3: #737373;
+    --hairline: rgba(23, 23, 23, 0.08);
+    --hairline-strong: rgba(23, 23, 23, 0.16);
+    --accent: #1d4ed8;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body, [class*="css"], .stApp {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+/* Hide noisy Streamlit chrome while preserving sidebar toggle */
+#MainMenu, footer, [data-testid="stDeployButton"] { display: none !important; }
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.5rem;
+}
+
+.block-container {
+    max-width: 1360px;
+    padding: 24px 32px 48px 32px !important;
+}
+
+/* Sidebar: compact 256px graphite surface */
+section[data-testid="stSidebar"] {
+    width: 256px !important;
+    background-color: var(--raised);
+    border-right: 1px solid var(--hairline);
+}
+section[data-testid="stSidebar"] > div:first-child {
+    padding: 20px 16px;
+}
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p {
+    font-size: 13px !important;
+    color: var(--ink-2);
+}
+
+/* Top bar */
+.mc-topbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
+}
+.mc-wordmark {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1;
+}
+.mc-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+}
+
+/* Form controls */
+.stTextInput input, .stSelectbox > div > div {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--hairline-strong) !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    color: var(--ink) !important;
+    transition: border-color 140ms var(--ease);
+}
+.stTextInput input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12) !important;
+}
+.stButton > button[kind="primary"] {
+    background-color: var(--ink) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 8px !important;
+    height: 40px !important;
+    padding: 0 20px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: background-color 140ms var(--ease), transform 120ms var(--ease);
+}
+.stButton > button[kind="primary"]:hover {
+    background-color: #2e2e2e !important;
+}
+.stButton > button[kind="primary"]:active {
+    transform: scale(0.985);
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+    border-bottom: 1px solid var(--hairline);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.stTabs [data-baseweb="tab"] {
+    height: 36px;
+    padding: 0 2px 8px 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-3);
+    background: transparent !important;
+    border-bottom: 2px solid transparent;
+    transition: color 140ms var(--ease);
+}
+.stTabs [aria-selected="true"] {
+    color: var(--ink) !important;
+    border-bottom: 2px solid var(--accent) !important;
+}
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: var(--accent) !important;
+}
+
+/* Reference frame */
+.mc-ref-frame {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.mc-ref-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+.mc-ref-empty {
+    aspect-ratio: 4 / 3;
+    border: 1px dashed var(--hairline-strong);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-3);
+    font-size: 13px;
+    background: var(--surface);
+}
+
+/* Contact sheet grid (Moment 1) */
+.mc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+.mc-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+.mc-frame {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px;
+    transition: border-color 140ms var(--ease);
+}
+.mc-frame:hover {
+    border-color: var(--hairline-strong);
+}
+.mc-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    background: var(--raised);
+}
+.mc-idx {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    margin-top: 8px;
+    line-height: 16px;
+}
+
+/* Details tab stats & balance bar (Moment 2) */
+.mc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.mc-stat {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 16px;
+}
+.mc-stat-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 16px;
+    margin-bottom: 8px;
+}
+.mc-stat-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.1;
+}
+.mc-stat-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    margin-top: 6px;
+}
+.mc-balance-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+.mc-balance-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+}
+.mc-balance-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: #d4d4d8;
+    overflow: hidden;
+    display: flex;
+}
+.mc-balance-a {
+    background: var(--accent);
+    height: 100%;
+}
+.mc-balance-note {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 20px;
+    margin-top: 12px;
+}
+.mc-captions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.mc-cap-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 16px;
+}
+.mc-cap-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+}
+.mc-cap-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 20px;
+}
+.mc-sec-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 24px 0 12px 0;
+}
+.mc-path-label {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+}
+
+@media (max-width: 960px) {
+    .mc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mc-stats, .mc-captions { grid-template-columns: 1fr; }
+}
+</style>
+"""
 
 
 def _available_catalogs() -> dict[str, dict[str, object]]:
@@ -124,8 +429,9 @@ def _available_catalogs() -> dict[str, dict[str, object]]:
     cirr_emb = ARTIFACTS_DIR / "cirr_50k_vit_b_32_embeddings.npy"
     cirr_faiss = ARTIFACTS_DIR / "cirr_50k_vit_b_32.faiss"
     if cirr_idx.is_file() and cirr_emb.is_file():
-        catalogs["Real-Life Objects (50K CIRR + COCO)"] = {
+        catalogs["Real-life (50K)"] = {
             "key": "cirr_50k",
+            "tag": "CIRR + COCO",
             "domain": "real_life",
             "index_csv": cirr_idx,
             "emb_npy": cirr_emb,
@@ -137,8 +443,9 @@ def _available_catalogs() -> dict[str, dict[str, object]]:
     fiq_emb = ARTIFACTS_DIR / "gallery_embeddings.npy"
     fiq_faiss = ARTIFACTS_DIR / "fashioniq_shirt_vit_b_32.faiss"
     if fiq_idx.is_file() and fiq_emb.is_file():
-        catalogs["Fashion Shirts (6.3K FashionIQ)"] = {
+        catalogs["Fashion shirts (6.3K)"] = {
             "key": "fashioniq_shirt",
+            "tag": "FashionIQ",
             "domain": "fashion",
             "index_csv": fiq_idx,
             "emb_npy": fiq_emb,
@@ -148,7 +455,7 @@ def _available_catalogs() -> dict[str, dict[str, object]]:
     return catalogs
 
 
-@st.cache_resource(show_spinner="Preparing visual search engine...")
+@st.cache_resource(show_spinner="Loading model")
 def _load_clip():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model, _, preprocess = open_clip.create_model_and_transforms(
@@ -162,7 +469,7 @@ def _load_clip():
     return model, preprocess, tokenizer, device
 
 
-@st.cache_resource(show_spinner="Loading catalog...")
+@st.cache_resource(show_spinner="Loading catalog")
 def _load_catalog(
     index_csv_str: str,
     emb_npy_str: str,
@@ -178,25 +485,38 @@ def _load_catalog(
     return catalog_df, vidx
 
 
+@st.cache_data(show_spinner=False, max_entries=400)
+def _thumb_b64_from_path(path_str: str, size: tuple[int, int] = (400, 300)) -> str:
+    """Return a uniformly cropped JPEG data URI for clean contact-sheet framing."""
+    with Image.open(path_str) as im:
+        cropped = ImageOps.fit(im.convert("RGB"), size, method=Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        cropped.save(buf, format="JPEG", quality=86)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def _thumb_b64_from_pil(im: Image.Image, size: tuple[int, int] = (480, 360)) -> str:
+    cropped = ImageOps.fit(im.convert("RGB"), size, method=Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    cropped.save(buf, format="JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
 def _interpret_weights(w_a: float, w_b: float, conf_a: float, conf_b: float) -> str:
-    """Return a concise plain-English explanation of the adaptive fusion decision."""
     diff = w_a - w_b
     if abs(diff) < 0.05:
         return (
-            f"Both paths showed similar top-candidate separation (conf_A={conf_a:.2f} vs "
-            f"conf_B={conf_b:.2f}), so adaptive fusion weighted them almost equally "
-            f"({w_a:.2f} / {w_b:.2f})."
+            f"Both paths produced similar top-candidate separation ({conf_a:.2f} vs {conf_b:.2f}), "
+            f"contributing nearly equally to the final ranking."
         )
     if diff > 0:
         return (
-            f"Adaptive fusion leaned toward **Path A (Auto Edited Caption)** ({w_a:.2f} vs {w_b:.2f}) "
-            f"because its top candidates stood out more sharply from the background "
-            f"(conf_A={conf_a:.2f} > conf_B={conf_b:.2f})."
+            f"Weighted toward edited-caption search ({w_a * 100:.0f}%) because its top matches "
+            f"separated more cleanly from the background ({conf_a:.2f} vs {conf_b:.2f})."
         )
     return (
-        f"Adaptive fusion leaned toward **Path B (Delta-Composed Visual+Edit)** ({w_b:.2f} vs {w_a:.2f}) "
-        f"because visually anchored candidates formed a sharper peak "
-        f"(conf_B={conf_b:.2f} > conf_A={conf_a:.2f})."
+        f"Weighted toward delta-composed visual search ({w_b * 100:.0f}%) because visually anchored "
+        f"matches formed a sharper peak ({conf_b:.2f} vs {conf_a:.2f})."
     )
 
 
@@ -212,15 +532,13 @@ def _run_search(
     device: str,
     vidx: VectorSearchIndex,
 ) -> tuple[dict[str, object], dict[str, float]]:
-    """Encode query vectors with CLIP and run dual-path retrieval with adaptive RRF."""
     t0 = time.perf_counter()
     with torch.no_grad():
         img_t = preprocess(ref_pil.convert("RGB")).unsqueeze(0).to(device)
         v_r = model.encode_image(img_t).float()
         v_r = (v_r / v_r.norm(dim=-1, keepdim=True))[0].cpu().numpy().astype(np.float32)
 
-        texts = [edited_caption, ref_caption]
-        toks = tokenizer(texts).to(device)
+        toks = tokenizer([edited_caption, ref_caption]).to(device)
         t_feats = model.encode_text(toks).float()
         t_feats = (t_feats / t_feats.norm(dim=-1, keepdim=True)).cpu().numpy().astype(np.float32)
     if device == "cuda":
@@ -242,37 +560,49 @@ def _run_search(
         rrf_k=_RRF_K,
     )
     search_ms = (time.perf_counter() - t1) * 1000.0
-    return result, {"clip_ms": round(clip_ms, 2), "search_ms": round(search_ms, 2)}
+    return result, {"clip_ms": round(clip_ms, 1), "search_ms": round(search_ms, 1)}
+
+
+def _render_contact_sheet(
+    gallery_indices: list[int],
+    idx_to_path: dict[int, Path],
+    compact: bool = False,
+) -> str:
+    grid_cls = "mc-grid-compact" if compact else "mc-grid"
+    thumb_size = (260, 195) if compact else (400, 300)
+    cards = []
+    for rank, g_idx in enumerate(gallery_indices, start=1):
+        src = _thumb_b64_from_path(str(idx_to_path[g_idx]), size=thumb_size)
+        cards.append(
+            f'<div class="mc-frame">'
+            f'<img src="{src}" alt="Frame {rank:02d}" loading="lazy" />'
+            f'<div class="mc-idx">{rank:02d}</div>'
+            f"</div>"
+        )
+    return f'<div class="{grid_cls}">{"".join(cards)}</div>'
 
 
 def main() -> None:
+    st.markdown(_CSS, unsafe_allow_html=True)
+
     catalogs = _available_catalogs()
     if not catalogs:
-        st.error("No gallery artifacts found in `artifacts/`. Run `src/extract_gallery.py` first.")
+        st.error("No gallery artifacts found in artifacts/. Run src/extract_gallery.py first.")
         return
 
     model, preprocess, tokenizer, device = _load_clip()
 
     with st.sidebar:
-        st.header("Search Settings")
-        chosen_catalog_name = st.selectbox("Image Catalog", options=list(catalogs.keys()), index=0)
+        chosen_catalog_name = st.selectbox("Catalog", options=list(catalogs.keys()), index=0)
         cat_cfg = catalogs[chosen_catalog_name]
-        top_k = st.radio("Number of results", options=[5, 10, 15], index=1, horizontal=True)
+        top_k = st.radio("Results", options=[5, 10, 15], index=1, horizontal=True)
 
-        with st.expander("API Settings", expanded=False):
+        with st.expander("API key", expanded=False):
             manual_key = st.text_input(
-                "GEMINI_API_KEY (optional override)",
+                "Gemini API key",
                 type="password",
-                help="Reads from .env automatically if configured.",
+                placeholder="Reads from .env by default",
             )
-
-        st.divider()
-        st.subheader("How it works")
-        st.markdown(
-            "1. **Choose or upload** a reference photo.\n"
-            "2. **Describe the change** you want to apply.\n"
-            "3. **Browse matching results** across the catalog."
-        )
 
     catalog_df, vidx = _load_catalog(
         str(cat_cfg["index_csv"]),
@@ -292,73 +622,78 @@ def main() -> None:
         for _, row in catalog_df.iterrows()
     }
 
-    st.title("Composed Visual Search")
     st.markdown(
-        f"Start with a reference photo, describe what you'd like to change, and discover matching images across **{len(catalog_df):,}** items."
+        f'<div class="mc-topbar">'
+        f'<div class="mc-wordmark">MorphCLIP</div>'
+        f'<div class="mc-meta">{len(catalog_df):,} images &middot; {html.escape(str(cat_cfg["tag"]))}</div>'
+        f"</div>",
+        unsafe_allow_html=True,
     )
 
-    col_left, col_right = st.columns([1.0, 1.8], gap="large")
+    raw_samples = CIRR_SAMPLES if cat_cfg["key"] == "cirr_50k" else FASHION_SAMPLES
+    samples = [s for s in raw_samples if s["image_id"] in id_to_idx]
+
+    col_thumb, col_query = st.columns([0.9, 2.3], gap="large")
     ref_pil: Image.Image | None = None
     ref_id_str: str | None = None
     exclude_idx: int | None = None
     selected_sample: dict[str, str] | None = None
 
-    raw_samples = CIRR_SAMPLES if cat_cfg["key"] == "cirr_50k" else FASHION_SAMPLES
-    samples = [s for s in raw_samples if s["image_id"] in id_to_idx]
-
-    with col_left:
-        st.subheader("1. Reference Image")
-        mode_opts = ["Try a Sample Image", "Upload Your Own Image"] if samples else ["Upload Your Own Image"]
+    with col_query:
+        mode_opts = ["Sample", "Upload"] if samples else ["Upload"]
         input_mode = st.radio("Source", options=mode_opts, horizontal=True, label_visibility="collapsed")
-        if input_mode == "Try a Sample Image" and samples:
+
+        if input_mode == "Sample" and samples:
             labels = [s["label"] for s in samples]
-            chosen_label = st.selectbox("Choose a sample", options=labels, index=0)
+            chosen_label = st.selectbox("Reference", options=labels, index=0)
             selected_sample = next(s for s in samples if s["label"] == chosen_label)
             ref_id_str = selected_sample["image_id"]
             exclude_idx = int(id_to_idx[ref_id_str])
             with Image.open(idx_to_path[exclude_idx]) as im:
                 ref_pil = im.convert("RGB")
-            st.image(ref_pil, caption=f"Reference ({ref_id_str})", width=280)
         else:
-            uploaded = st.file_uploader("Upload an image (PNG or JPG)", type=["png", "jpg", "jpeg"])
+            uploaded = st.file_uploader("Reference image", type=["png", "jpg", "jpeg"])
             if uploaded is not None:
                 ref_pil = Image.open(uploaded).convert("RGB")
-                st.image(ref_pil, caption="Uploaded Reference", width=280)
-            else:
-                st.info("Upload any photo to start searching.")
 
-    with col_right:
-        st.subheader("2. Desired Change")
         default_text = (
             selected_sample["default_prompt"]
             if selected_sample is not None
             else (
-                "Change the setting to a sunny beach with two dogs"
+                "Two dogs on a sunny beach"
                 if cat_cfg["domain"] == "real_life"
-                else "Make it navy blue with short sleeves"
+                else "Navy blue with short sleeves"
             )
         )
-        user_prompt = st.text_input(
-            "Describe what you'd like to change",
-            value=default_text,
-            key=f"prompt_{cat_cfg['key']}_{ref_id_str or 'upload'}",
-        )
-        if not editor.has_api_key:
-            st.caption(
-                "Offline fallback active for uncached uploads (configure `GEMINI_API_KEY` in `.env` or API Settings for live visual editing)."
+        in_col, btn_col = st.columns([4.2, 1.0], gap="small", vertical_alignment="bottom")
+        with in_col:
+            user_prompt = st.text_input(
+                "Edit",
+                value=default_text,
+                placeholder="Describe change",
+                key=f"prompt_{cat_cfg['key']}_{ref_id_str or 'upload'}",
             )
-        search_clicked = st.button("Search Catalog", type="primary")
+        with btn_col:
+            search_clicked = st.button("Search", type="primary", width="stretch")
 
-    st.divider()
+    with col_thumb:
+        if ref_pil is not None:
+            ref_src = _thumb_b64_from_pil(ref_pil)
+            st.markdown(
+                f'<div class="mc-ref-frame"><img src="{ref_src}" alt="Reference" /></div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown('<div class="mc-ref-empty">No image selected</div>', unsafe_allow_html=True)
 
     should_run = ref_pil is not None and bool(user_prompt.strip()) and (
-        search_clicked or selected_sample is not None or input_mode == "Upload Your Own Image"
+        search_clicked or selected_sample is not None or input_mode == "Upload"
     )
     if not should_run or ref_pil is None:
         return
 
     t_cap0 = time.perf_counter()
-    with st.spinner("Searching catalog..."):
+    with st.spinner("Searching"):
         cap_out = editor.generate_or_fallback(
             image=ref_pil,
             modification_text=user_prompt.strip(),
@@ -381,77 +716,94 @@ def main() -> None:
         )
 
     top_items: list[dict[str, object]] = search_out["top_items"]
-    tab_results, tab_details = st.tabs(["Results", "Details & Interpretation"])
+    tab_results, tab_details = st.tabs(["Results", "Details"])
 
     with tab_results:
-        st.subheader(f"Top {len(top_items)} Matching Results")
-        for row_start in range(0, len(top_items), 5):
-            chunk = top_items[row_start : row_start + 5]
-            cols = st.columns(5)
-            for offset, item in enumerate(chunk):
-                g_idx = int(item["gallery_idx"])
-                with cols[offset]:
-                    with Image.open(idx_to_path[g_idx]) as im:
-                        st.image(im.convert("RGB"), use_container_width=True)
-                    st.caption(f"Result #{item['final_rank']}")
+        st.markdown(
+            _render_contact_sheet([int(item["gallery_idx"]) for item in top_items], idx_to_path),
+            unsafe_allow_html=True,
+        )
 
     with tab_details:
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Path A Weight (w_A)", f"{search_out['weight_a']:.2f}", f"conf {search_out['conf_a']:.2f}")
-        m2.metric("Path B Weight (w_B)", f"{search_out['weight_b']:.2f}", f"conf {search_out['conf_b']:.2f}")
-        m3.metric(
-            "CLIP + Search Latency",
-            f"{timings['clip_ms'] + timings['search_ms']:.1f} ms",
-            f"{vidx.backend.upper()} {timings['search_ms']:.2f} ms",
+        w_a = float(search_out["weight_a"])
+        w_b = float(search_out["weight_b"])
+        conf_a = float(search_out["conf_a"])
+        conf_b = float(search_out["conf_b"])
+        total_ms = timings["clip_ms"] + timings["search_ms"]
+        src_label = cap_out["source"].capitalize()
+
+        st.markdown(
+            f'<div class="mc-stats">'
+            f'<div class="mc-stat"><div class="mc-stat-label">Path A weight</div>'
+            f'<div class="mc-stat-val">{w_a:.2f}</div>'
+            f'<div class="mc-stat-sub">Confidence {conf_a:.2f}</div></div>'
+            f'<div class="mc-stat"><div class="mc-stat-label">Path B weight</div>'
+            f'<div class="mc-stat-val">{w_b:.2f}</div>'
+            f'<div class="mc-stat-sub">Confidence {conf_b:.2f}</div></div>'
+            f'<div class="mc-stat"><div class="mc-stat-label">Retrieval latency</div>'
+            f'<div class="mc-stat-val">{total_ms:.1f} ms</div>'
+            f'<div class="mc-stat-sub">{vidx.backend.upper()} {timings["search_ms"]:.1f} ms</div></div>'
+            f'<div class="mc-stat"><div class="mc-stat-label">Caption source</div>'
+            f'<div class="mc-stat-val">{html.escape(src_label)}</div>'
+            f'<div class="mc-stat-sub">{cap_ms:.1f} ms</div></div>'
+            f"</div>",
+            unsafe_allow_html=True,
         )
-        m4.metric("Caption Source", cap_out["source"].upper(), f"{cap_ms:.0f} ms")
 
-        st.info(
-            _interpret_weights(
-                float(search_out["weight_a"]),
-                float(search_out["weight_b"]),
-                float(search_out["conf_a"]),
-                float(search_out["conf_b"]),
-            )
+        pct_a = round(w_a * 100.0, 1)
+        pct_b = round(w_b * 100.0, 1)
+        note = html.escape(_interpret_weights(w_a, w_b, conf_a, conf_b))
+        st.markdown(
+            f'<div class="mc-balance-card">'
+            f'<div class="mc-balance-head">'
+            f"<span>Path A &middot; Edited caption ({pct_a:.0f}%)</span>"
+            f"<span>Path B &middot; Delta composition ({pct_b:.0f}%)</span>"
+            f"</div>"
+            f'<div class="mc-balance-track"><div class="mc-balance-a" style="width:{pct_a}%"></div></div>'
+            f'<div class="mc-balance-note">{note}</div>'
+            f"</div>",
+            unsafe_allow_html=True,
         )
 
-        c1, c2 = st.columns(2)
-        c1.markdown(f"**Auto Reference Caption:** `{cap_out['reference_caption']}`")
-        c2.markdown(f"**Auto Edited Caption (Path A):** `{cap_out['edited_caption']}`")
+        st.markdown(
+            f'<div class="mc-captions">'
+            f'<div class="mc-cap-card"><div class="mc-cap-label">Reference caption</div>'
+            f'<div class="mc-cap-text">{html.escape(cap_out["reference_caption"])}</div></div>'
+            f'<div class="mc-cap-card"><div class="mc-cap-label">Edited caption</div>'
+            f'<div class="mc-cap-text">{html.escape(cap_out["edited_caption"])}</div></div>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
 
-        st.subheader("Per-Result Rank Breakdown")
+        st.markdown('<div class="mc-sec-title">Rank breakdown</div>', unsafe_allow_html=True)
         breakdown_rows = []
         for item in top_items:
             g_idx = int(item["gallery_idx"])
             breakdown_rows.append(
                 {
-                    "Final Rank": int(item["final_rank"]),
-                    "Image ID": str(idx_to_id.get(g_idx, g_idx)),
-                    "Path A Rank": f"#{item['rank_a']}" if item["rank_a"] is not None else ">500",
-                    "Path B Rank": f"#{item['rank_b']}" if item["rank_b"] is not None else ">500",
-                    "Fused RRF Score": round(float(item["fused_score"]), 5),
+                    "Rank": f"{int(item['final_rank']):02d}",
+                    "Image": str(idx_to_id.get(g_idx, g_idx)),
+                    "Path A": f"{item['rank_a']:02d}" if item["rank_a"] is not None else ">500",
+                    "Path B": f"{item['rank_b']:02d}" if item["rank_b"] is not None else ">500",
+                    "Score": f"{float(item['fused_score']):.5f}",
                 }
             )
-        st.dataframe(pd.DataFrame(breakdown_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(breakdown_rows), width="stretch", hide_index=True)
 
-        st.subheader("Single-Path Comparison (Top-5)")
+        st.markdown('<div class="mc-sec-title">Single-path top 5</div>', unsafe_allow_html=True)
         col_path_a, col_path_b = st.columns(2, gap="large")
         with col_path_a:
-            st.markdown("**Path A Only: Auto Edited Caption**")
-            cols_a = st.columns(5)
-            for i, g_idx in enumerate(search_out["top_a"][:5], start=1):
-                with cols_a[i - 1]:
-                    with Image.open(idx_to_path[int(g_idx)]) as im:
-                        st.image(im.convert("RGB"), use_container_width=True)
-                    st.caption(f"A #{i}")
+            st.markdown('<div class="mc-path-label">Path A &middot; Auto edited caption</div>', unsafe_allow_html=True)
+            st.markdown(
+                _render_contact_sheet([int(i) for i in search_out["top_a"][:5]], idx_to_path, compact=True),
+                unsafe_allow_html=True,
+            )
         with col_path_b:
-            st.markdown("**Path B Only: Delta-Text Composition**")
-            cols_b = st.columns(5)
-            for i, g_idx in enumerate(search_out["top_b"][:5], start=1):
-                with cols_b[i - 1]:
-                    with Image.open(idx_to_path[int(g_idx)]) as im:
-                        st.image(im.convert("RGB"), use_container_width=True)
-                    st.caption(f"B #{i}")
+            st.markdown('<div class="mc-path-label">Path B &middot; Delta-text composition</div>', unsafe_allow_html=True)
+            st.markdown(
+                _render_contact_sheet([int(i) for i in search_out["top_b"][:5]], idx_to_path, compact=True),
+                unsafe_allow_html=True,
+            )
 
 
 if __name__ == "__main__":
