@@ -1,13 +1,47 @@
-.venv/
+# --- Credentials & Secrets (NEVER commit) ---
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*credentials*.json
+*secret*
+
+# --- Raw Datasets, Archives & Download Caches ---
 data/fashioniq/
 data/cirr/
 data/coco_distractors/
+data/.cache/
 data/*.7z
 data/*.zip
+data/*.tar
+data/*.tar.gz
+
+# --- Large Reproducible Artifacts (Embeddings & FAISS Indexes) ---
 artifacts/*.faiss
-artifacts/*_50k*.npy
+artifacts/*.npy
+artifacts/*.tmp
+
+# --- Internal Planning Notes ---
+Handoff.md
+
+# --- Python, Virtual Environments & Tooling Caches ---
+.venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE, OS & Logs ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
