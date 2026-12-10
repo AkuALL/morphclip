@@ -41,74 +41,84 @@ _PRETRAINED_TAG = "laion2b_s34b_b79k"
 _DEFAULT_LAMBDA = 1.0
 _RRF_K = 60
 
-FASHION_SAMPLES = [
-    {
-        "label": "Yellow Graphic T-Shirt",
-        "image_id": "B002AH1PSC",
-        "default_prompt": "Make it a black t-shirt with a green and white logo",
-    },
-    {
-        "label": "Red Striped Dress Shirt with Tie",
-        "image_id": "B008K644U8",
-        "default_prompt": "Change to a green, black, and grey plaid shirt with a navy tie",
-    },
-    {
-        "label": "Peach Palm Tree Hawaiian Shirt",
-        "image_id": "B00EFZ786K",
-        "default_prompt": "Make it blue with white palm trees",
-    },
-    {
-        "label": "Black Short-Sleeve Work Shirt",
-        "image_id": "B006SHCSEU",
-        "default_prompt": "Make it a casual blue t-shirt with a logo",
-    },
-    {
-        "label": "Blue Long-Sleeve Henley",
-        "image_id": "B007Y2VXGW",
-        "default_prompt": "Make it darker blue with short sleeves and no collar",
-    },
-]
-
-CIRR_SAMPLES = [
+CURATED_SAMPLES = [
     {
         "label": "Silverback Gorilla Standing",
         "image_id": "dev-327-3-img1",
         "default_prompt": "Make him sit with his mouth open looking to the right",
+        "domain": "real_life",
     },
     {
         "label": "Grey Shaggy Dog on Couch",
         "image_id": "dev-37-0-img0",
         "default_prompt": "Show the dog sitting in the snow instead of on top of a person on a couch.",
+        "domain": "real_life",
     },
     {
         "label": "Blue Jay on Autumn Leaves",
         "image_id": "dev-366-2-img0",
         "default_prompt": "Zoom out and have the bird facing the camera a little more.",
+        "domain": "real_life",
     },
     {
         "label": "Three Vintage Glass Bottles",
         "image_id": "dev-1028-1-img1",
         "default_prompt": "Increase the number of bottles to 10",
+        "domain": "real_life",
     },
     {
         "label": "Border Terrier Dog (White Background)",
         "image_id": "dev-274-3-img0",
         "default_prompt": "Tilt the dog's head.",
+        "domain": "real_life",
     },
     {
         "label": "Rainbow Lorikeet on Branch",
         "image_id": "dev-351-1-img1",
         "default_prompt": "Change the angle and add foliage in the background.",
+        "domain": "real_life",
     },
     {
         "label": "Dior Cologne Bottle & Box",
         "image_id": "dev-897-2-img0",
         "default_prompt": "Show the different shapes of containers lined up.",
+        "domain": "real_life",
     },
     {
         "label": "Husky Sled Team in Snow",
         "image_id": "dev-537-2-img0",
         "default_prompt": "Add mountains in the background and change the number of dogs to nine",
+        "domain": "real_life",
+    },
+    {
+        "label": "Yellow Graphic T-Shirt",
+        "image_id": "B002AH1PSC",
+        "default_prompt": "Make it a black t-shirt with a green and white logo",
+        "domain": "fashion",
+    },
+    {
+        "label": "Red Striped Dress Shirt with Tie",
+        "image_id": "B008K644U8",
+        "default_prompt": "Change to a green, black, and grey plaid shirt with a navy tie",
+        "domain": "fashion",
+    },
+    {
+        "label": "Peach Palm Tree Hawaiian Shirt",
+        "image_id": "B00EFZ786K",
+        "default_prompt": "Make it blue with white palm trees",
+        "domain": "fashion",
+    },
+    {
+        "label": "Black Short-Sleeve Work Shirt",
+        "image_id": "B006SHCSEU",
+        "default_prompt": "Make it a casual blue t-shirt with a logo",
+        "domain": "fashion",
+    },
+    {
+        "label": "Blue Long-Sleeve Henley",
+        "image_id": "B007Y2VXGW",
+        "default_prompt": "Make it darker blue with short sleeves and no collar",
+        "domain": "fashion",
     },
 ]
 
@@ -422,37 +432,31 @@ section[data-testid="stSidebar"] p {
 """
 
 
-def _available_catalogs() -> dict[str, dict[str, object]]:
-    """Detect which precomputed galleries are ready on disk."""
-    catalogs: dict[str, dict[str, object]] = {}
+def _available_sources() -> list[dict[str, object]]:
+    """Detect all precomputed OpenCLIP ViT-B/32 galleries on disk to merge into one index."""
+    sources: list[dict[str, object]] = []
     cirr_idx = ARTIFACTS_DIR / "cirr_50k_index.csv"
     cirr_emb = ARTIFACTS_DIR / "cirr_50k_vit_b_32_embeddings.npy"
-    cirr_faiss = ARTIFACTS_DIR / "cirr_50k_vit_b_32.faiss"
     if cirr_idx.is_file() and cirr_emb.is_file():
-        catalogs["Real-life (50K)"] = {
-            "key": "cirr_50k",
-            "tag": "CIRR + COCO",
-            "domain": "real_life",
-            "index_csv": cirr_idx,
-            "emb_npy": cirr_emb,
-            "faiss_path": cirr_faiss if cirr_faiss.is_file() else None,
-            "cache_path": ARTIFACTS_DIR / "caption_cache_cirr.json",
-        }
+        sources.append(
+            {
+                "tag": "CIRR + COCO",
+                "index_csv": cirr_idx,
+                "emb_npy": cirr_emb,
+            }
+        )
 
     fiq_idx = ARTIFACTS_DIR / "gallery_index.csv"
     fiq_emb = ARTIFACTS_DIR / "gallery_embeddings.npy"
-    fiq_faiss = ARTIFACTS_DIR / "fashioniq_shirt_vit_b_32.faiss"
     if fiq_idx.is_file() and fiq_emb.is_file():
-        catalogs["Fashion shirts (6.3K)"] = {
-            "key": "fashioniq_shirt",
-            "tag": "FashionIQ",
-            "domain": "fashion",
-            "index_csv": fiq_idx,
-            "emb_npy": fiq_emb,
-            "faiss_path": fiq_faiss if fiq_faiss.is_file() else None,
-            "cache_path": ARTIFACTS_DIR / "caption_cache_fashion.json",
-        }
-    return catalogs
+        sources.append(
+            {
+                "tag": "FashionIQ",
+                "index_csv": fiq_idx,
+                "emb_npy": fiq_emb,
+            }
+        )
+    return sources
 
 
 @st.cache_resource(show_spinner="Loading model")
@@ -469,20 +473,24 @@ def _load_clip():
     return model, preprocess, tokenizer, device
 
 
-@st.cache_resource(show_spinner="Loading catalog")
-def _load_catalog(
-    index_csv_str: str,
-    emb_npy_str: str,
-    faiss_path_str: str | None,
+@st.cache_resource(show_spinner="Loading unified catalog")
+def _load_unified_catalog(
+    source_specs: tuple[tuple[str, str], ...],
 ) -> tuple[pd.DataFrame, VectorSearchIndex]:
-    catalog_df = pd.read_csv(index_csv_str)
-    embeddings = np.load(emb_npy_str).astype(np.float32)
-    if faiss_path_str and HAS_FAISS and Path(faiss_path_str).is_file():
-        vidx = VectorSearchIndex.from_faiss_file(faiss_path_str, embeddings)
-    else:
-        backend = "faiss" if HAS_FAISS else "numpy"
-        vidx = VectorSearchIndex(embeddings, backend=backend)
-    return catalog_df, vidx
+    dfs: list[pd.DataFrame] = []
+    embs: list[np.ndarray] = []
+    for index_csv_str, emb_npy_str in source_specs:
+        df = pd.read_csv(index_csv_str)[["image_id", "image_path"]].copy()
+        emb = np.load(emb_npy_str).astype(np.float32)
+        dfs.append(df)
+        embs.append(emb)
+
+    unified_df = pd.concat(dfs, ignore_index=True)
+    unified_df["gallery_idx"] = np.arange(len(unified_df), dtype=np.int32)
+    unified_emb = np.ascontiguousarray(np.vstack(embs), dtype=np.float32)
+    backend = "faiss" if HAS_FAISS else "numpy"
+    vidx = VectorSearchIndex(unified_emb, backend=backend)
+    return unified_df, vidx
 
 
 @st.cache_data(show_spinner=False, max_entries=400)
@@ -585,16 +593,14 @@ def _render_contact_sheet(
 def main() -> None:
     st.markdown(_CSS, unsafe_allow_html=True)
 
-    catalogs = _available_catalogs()
-    if not catalogs:
+    sources = _available_sources()
+    if not sources:
         st.error("No gallery artifacts found in artifacts/. Run src/extract_gallery.py first.")
         return
 
     model, preprocess, tokenizer, device = _load_clip()
 
     with st.sidebar:
-        chosen_catalog_name = st.selectbox("Catalog", options=list(catalogs.keys()), index=0)
-        cat_cfg = catalogs[chosen_catalog_name]
         top_k = st.radio("Results", options=[5, 10, 15], index=1, horizontal=True)
 
         with st.expander("API key", expanded=False):
@@ -604,16 +610,9 @@ def main() -> None:
                 placeholder="Reads from .env by default",
             )
 
-    catalog_df, vidx = _load_catalog(
-        str(cat_cfg["index_csv"]),
-        str(cat_cfg["emb_npy"]),
-        str(cat_cfg["faiss_path"]) if cat_cfg["faiss_path"] else None,
-    )
-    editor = GeminiCaptionEditor(
-        cache_path=cat_cfg["cache_path"],
-        model_name=DEFAULT_GEMINI_MODEL,
-        api_key=manual_key.strip() or None,
-    )
+    source_specs = tuple((str(s["index_csv"]), str(s["emb_npy"])) for s in sources)
+    catalog_df, vidx = _load_unified_catalog(source_specs)
+    tag_label = " + ".join(str(s["tag"]) for s in sources)
 
     id_to_idx = dict(zip(catalog_df["image_id"], catalog_df["gallery_idx"]))
     idx_to_id = dict(zip(catalog_df["gallery_idx"], catalog_df["image_id"]))
@@ -625,13 +624,12 @@ def main() -> None:
     st.markdown(
         f'<div class="mc-topbar">'
         f'<div class="mc-wordmark">MorphCLIP</div>'
-        f'<div class="mc-meta">{len(catalog_df):,} images &middot; {html.escape(str(cat_cfg["tag"]))}</div>'
+        f'<div class="mc-meta">{len(catalog_df):,} images &middot; {html.escape(tag_label)}</div>'
         f"</div>",
         unsafe_allow_html=True,
     )
 
-    raw_samples = CIRR_SAMPLES if cat_cfg["key"] == "cirr_50k" else FASHION_SAMPLES
-    samples = [s for s in raw_samples if s["image_id"] in id_to_idx]
+    samples = [s for s in CURATED_SAMPLES if s["image_id"] in id_to_idx]
 
     col_thumb, col_query = st.columns([0.9, 2.3], gap="large")
     ref_pil: Image.Image | None = None
@@ -659,11 +657,7 @@ def main() -> None:
         default_text = (
             selected_sample["default_prompt"]
             if selected_sample is not None
-            else (
-                "Two dogs on a sunny beach"
-                if cat_cfg["domain"] == "real_life"
-                else "Navy blue with short sleeves"
-            )
+            else "Change color or setting"
         )
         in_col, btn_col = st.columns([4.2, 1.0], gap="small", vertical_alignment="bottom")
         with in_col:
@@ -671,7 +665,7 @@ def main() -> None:
                 "Edit",
                 value=default_text,
                 placeholder="Describe change",
-                key=f"prompt_{cat_cfg['key']}_{ref_id_str or 'upload'}",
+                key=f"prompt_{ref_id_str or 'upload'}",
             )
         with btn_col:
             search_clicked = st.button("Search", type="primary", width="stretch")
@@ -692,12 +686,24 @@ def main() -> None:
     if not should_run or ref_pil is None:
         return
 
+    active_domain = selected_sample["domain"] if selected_sample is not None else "general"
+    cache_file = (
+        ARTIFACTS_DIR / "caption_cache_cirr.json"
+        if active_domain == "real_life"
+        else ARTIFACTS_DIR / "caption_cache_unified.json"
+    )
+    editor = GeminiCaptionEditor(
+        cache_path=cache_file,
+        model_name=DEFAULT_GEMINI_MODEL,
+        api_key=manual_key.strip() or None,
+    )
+
     t_cap0 = time.perf_counter()
     with st.spinner("Searching"):
         cap_out = editor.generate_or_fallback(
             image=ref_pil,
             modification_text=user_prompt.strip(),
-            domain=str(cat_cfg["domain"]),
+            domain=active_domain,
             image_id=ref_id_str,
         )
         cap_ms = round((time.perf_counter() - t_cap0) * 1000.0, 1)

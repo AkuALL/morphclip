@@ -34,6 +34,8 @@ Respond strictly as a JSON object with keys "reference_caption" and "edited_capt
 def _domain_hint(domain: str) -> str:
     if domain == "fashion":
         return "E-commerce clothing item (focus on garment type, color, pattern/print, sleeve length, collar, fit)."
+    if domain == "general":
+        return "General photograph or product photo (focus on main object or garment, count, colors, pattern/print, pose/action, and setting)."
     return "Real-world photograph (focus on main objects, animal/person/item counts, colors, actions, and background scene)."
 
 
