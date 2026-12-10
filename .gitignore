@@ -1,0 +1,13 @@
+.venv/
+.env
+data/fashioniq/
+data/cirr/
+data/coco_distractors/
+data/*.7z
+data/*.zip
+artifacts/*.faiss
+artifacts/*_50k*.npy
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/

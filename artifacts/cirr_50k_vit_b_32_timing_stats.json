@@ -1,0 +1,13 @@
+{
+  "dataset": "cirr_50k",
+  "backbone": "vit_b_32",
+  "model_name": "ViT-B-32",
+  "pretrained": "laion2b_s34b_b79k",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_gallery_images": 50000,
+  "embedding_dim": 512,
+  "gallery_extraction_time_s": 610.281,
+  "gallery_ms_per_image": 12.2056,
+  "faiss_index_build_s": 0.4217
+}

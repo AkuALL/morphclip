@@ -1,0 +1,4 @@
+Scale,Gallery Size,NumPy Top-50 (ms),FAISS Top-50 (ms),Speedup (x)
+CIRR Val (2.3K),2297,0.135,0.111,1.21
+CIRR Full (21.5K),21551,1.931,1.676,1.15
+CIRR + COCO (50K),50000,4.208,4.401,0.96

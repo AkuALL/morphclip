@@ -1,0 +1,4 @@
+Method,R@1,R@5,R@10,MRR,Avg. Retrieval Time (ms),Mean Rank,Median Rank
+Edited Caption,13.33,16.67,23.33,0.1599,10.365,265.13,77.5
+Composed Embedding,0.0,20.0,20.0,0.0928,15.049,671.03,124.5
+Dual-Path + RRF,10.0,30.0,33.33,0.1744,25.819,271.93,45.0

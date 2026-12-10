@@ -1,0 +1,182 @@
+[
+  {
+    "query_id": "Q001",
+    "reference_image": "B00EFZ786K",
+    "modification_text": "is more blue; is blue with white palm trees",
+    "target_image": "B0002KV5OS"
+  },
+  {
+    "query_id": "Q002",
+    "reference_image": "B007SH2NT4",
+    "modification_text": "has no creepy creature; is darker and more scary",
+    "target_image": "B004KF9LM4"
+  },
+  {
+    "query_id": "Q003",
+    "reference_image": "B00DOYXAVA",
+    "modification_text": "is plain; is solid color and has round logo",
+    "target_image": "B007R1OAP6"
+  },
+  {
+    "query_id": "Q004",
+    "reference_image": "B004IUXQMM",
+    "modification_text": "The shirt is gray in color; is less casual with grey patterns",
+    "target_image": "B00A9PLAEG"
+  },
+  {
+    "query_id": "Q005",
+    "reference_image": "B00CDT7FHM",
+    "modification_text": "is tighter fitting; is more of a dark gray color",
+    "target_image": "B004ZI7LFU"
+  },
+  {
+    "query_id": "Q006",
+    "reference_image": "B006SHCSEU",
+    "modification_text": "is blue t-shirt-style with arge logo graphic; is less formal",
+    "target_image": "B007Y8L4VK"
+  },
+  {
+    "query_id": "Q007",
+    "reference_image": "B003OBAWTG",
+    "modification_text": "The shirt is black in color with the Virgin Mary; has a black background",
+    "target_image": "B001H9FPA8"
+  },
+  {
+    "query_id": "Q008",
+    "reference_image": "B00BK77UC8",
+    "modification_text": "is checked with a deeper shade of color; is bolder",
+    "target_image": "B00G46E9CY"
+  },
+  {
+    "query_id": "Q009",
+    "reference_image": "B003BP07R2",
+    "modification_text": "has a star wars print on it; and has a different graphic",
+    "target_image": "B00AEYXOX2"
+  },
+  {
+    "query_id": "Q010",
+    "reference_image": "B000J0M6BC",
+    "modification_text": "is black with white words; black with different graphic",
+    "target_image": "B008TSM9CW"
+  },
+  {
+    "query_id": "Q011",
+    "reference_image": "B00EQV08XS",
+    "modification_text": "is a white button down; it is white with collar and pocket",
+    "target_image": "B004UKNYZ4"
+  },
+  {
+    "query_id": "Q012",
+    "reference_image": "B00AY2G1MU",
+    "modification_text": "is a short sleeve black shirt with text; has less buttons and more text on it",
+    "target_image": "B003ZKB0O2"
+  },
+  {
+    "query_id": "Q013",
+    "reference_image": "B005MV78O8",
+    "modification_text": "Is more white and animated; is white with rockstar on it",
+    "target_image": "B005HMPACO"
+  },
+  {
+    "query_id": "Q014",
+    "reference_image": "B002AH1PSC",
+    "modification_text": "is a black T shirt with green and white logo; has more green",
+    "target_image": "B002SQQ7L0"
+  },
+  {
+    "query_id": "Q015",
+    "reference_image": "B0037A2O7W",
+    "modification_text": "has short sleeves with a big logo; Desired is blue picturing large medical symbols",
+    "target_image": "B0067N9P32"
+  },
+  {
+    "query_id": "Q016",
+    "reference_image": "B008K644U8",
+    "modification_text": "is green plaid; is black and grey checked with a navy tie",
+    "target_image": "B008K66VG8"
+  },
+  {
+    "query_id": "Q017",
+    "reference_image": "B0088YPBA4",
+    "modification_text": "is lighter; is much lighter in color",
+    "target_image": "B004I5NVL8"
+  },
+  {
+    "query_id": "Q018",
+    "reference_image": "B00305G3QC",
+    "modification_text": "is longer sleeved; long sleeved blue",
+    "target_image": "B002MO7EAQ"
+  },
+  {
+    "query_id": "Q019",
+    "reference_image": "B00C6A4LL6",
+    "modification_text": "has longer sleeves with stripes; isstripped and button down",
+    "target_image": "B004XWMCZC"
+  },
+  {
+    "query_id": "Q020",
+    "reference_image": "B0081GBULS",
+    "modification_text": "is a blue tshirt; is more colorful",
+    "target_image": "B006VJXGAU"
+  },
+  {
+    "query_id": "Q021",
+    "reference_image": "B001WAL2PE",
+    "modification_text": "is more colorful and has less graphics on it; is a black tee",
+    "target_image": "B004IWHEAU"
+  },
+  {
+    "query_id": "Q022",
+    "reference_image": "B0067PC8OS",
+    "modification_text": "is a lighter color and has a round neck; is lighter",
+    "target_image": "B000BO1R2K"
+  },
+  {
+    "query_id": "Q023",
+    "reference_image": "B006ID7VIC",
+    "modification_text": "Green and has more text; is green with white on red text",
+    "target_image": "B00FZ57788"
+  },
+  {
+    "query_id": "Q024",
+    "reference_image": "B007T4JJCK",
+    "modification_text": "is solid blue; has long sleeve and is blue color",
+    "target_image": "B002QEBQ3I"
+  },
+  {
+    "query_id": "Q025",
+    "reference_image": "B001LNGY1E",
+    "modification_text": "has a collar and is light blue; has buttons and a lighter color",
+    "target_image": "B00A81MMOS"
+  },
+  {
+    "query_id": "Q026",
+    "reference_image": "B00AEJPFL6",
+    "modification_text": "is brighter and less centered; is brighter",
+    "target_image": "B00AEJOVYS"
+  },
+  {
+    "query_id": "Q027",
+    "reference_image": "B006RI34ZC",
+    "modification_text": "is red with yellow designs; is lighter",
+    "target_image": "B00DR4IZTE"
+  },
+  {
+    "query_id": "Q028",
+    "reference_image": "B001H8TM80",
+    "modification_text": "Has Super Mario on it; is more of a blue color",
+    "target_image": "B00BB50XXM"
+  },
+  {
+    "query_id": "Q029",
+    "reference_image": "B001U239PU",
+    "modification_text": "is more cartoonish and less strappy; is a shirt and not a backpack",
+    "target_image": "B007JES6SI"
+  },
+  {
+    "query_id": "Q030",
+    "reference_image": "B007Y2VXGW",
+    "modification_text": "is a blue no collared shirt with short sleeves; it is darker blue and shorter sleeve",
+    "target_image": "B004A0BU3C"
+  }
+]

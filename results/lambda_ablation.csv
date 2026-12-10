@@ -1,0 +1,7 @@
+lambda,Method,R@1,R@5,R@10,MRR,Mean Rank
+0.5,Composed Embedding,0.0,16.67,20.0,0.0631,895.13
+0.5,Dual-Path + RRF,13.33,23.33,26.67,0.1963,287.6
+1.0,Composed Embedding,0.0,20.0,20.0,0.0928,671.03
+1.0,Dual-Path + RRF,10.0,30.0,33.33,0.1744,271.93
+1.5,Composed Embedding,0.0,20.0,23.33,0.1051,555.23
+1.5,Dual-Path + RRF,10.0,23.33,36.67,0.173,267.0

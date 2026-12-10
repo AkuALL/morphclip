@@ -1,0 +1,21 @@
+{
+  "model_name": "ViT-B-32",
+  "pretrained": "laion2b_s34b_b79k",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_gallery_images": 6346,
+  "embedding_dim": 512,
+  "gallery_extraction_time_s": 30.8334,
+  "gallery_ms_per_image": 4.8587,
+  "num_queries": 30,
+  "rrf_k": 60,
+  "default_lambda": 1.0,
+  "e1_avg_query_embed_ms": 9.016,
+  "e1_avg_similarity_search_ms": 1.349,
+  "e1_avg_total_ms": 10.365,
+  "e2_avg_query_embed_ms": 13.594,
+  "e2_avg_similarity_search_ms": 1.455,
+  "e2_avg_total_ms": 15.049,
+  "e3_avg_rrf_fusion_ms": 0.405,
+  "e3_avg_total_ms": 25.819
+}

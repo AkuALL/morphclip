@@ -1,0 +1,1226 @@
+{
+  "061887cb4c1fcde74927942c": {
+    "reference_caption": "A light brown border terrier dog is sitting upright against a plain white background, looking slightly upwards.",
+    "edited_caption": "A light brown border terrier dog is sitting upright against a plain white background, with its head tilted to one side.",
+    "image_key": "dev-274-3-img0",
+    "modification_text": "Tilt the dog's head."
+  },
+  "d26080acd2f978936d760f07": {
+    "reference_caption": "A silverback gorilla stands upright with dark fur and a neutral expression against a green foliage background.",
+    "edited_caption": "A silverback gorilla sits with its mouth open looking to the right against a green foliage background.",
+    "image_key": "dev-327-3-img1",
+    "modification_text": "Make him sit with his mouth open looking to the right"
+  },
+  "37b7b3272675c6caaced5612": {
+    "reference_caption": "a light brown dog with its tongue sticking out and a black mustache sticker on its face, surrounded by decorative stickers against a dark background",
+    "edited_caption": "a light brown dog with its tongue sticking out against a dark background without any decorative stickers",
+    "image_key": "dev-109-2-img0",
+    "modification_text": "photo is not edited with tickers"
+  },
+  "9b4d94d1048f44db3aaa80d9": {
+    "reference_caption": "A small tan and white dog wearing a blue harness lies on a green cushion indoors with bookshelves in the background.",
+    "edited_caption": "A small tan and white dog wearing a blue harness stands up on the border of a pool with trees behind.",
+    "image_key": "dev-342-2-img1",
+    "modification_text": "A dog stading up on the border of a pool and trees behind."
+  },
+  "8bb5284b9d6c01403cba82da": {
+    "reference_caption": "A framed decorative art piece hangs on a beige wall above a silver towel bar holding brown and white towels.",
+    "edited_caption": "A silver towel bar holds brown and white towels against a plain beige wall without the framed art piece.",
+    "image_key": "dev-213-3-img1",
+    "modification_text": "Brown turkey towels in hangers excluding photo frame from wall"
+  },
+  "a9cb81d6efe399573fdba9ab": {
+    "reference_caption": "A small light-colored puppy stands on a grey textured blanket.",
+    "edited_caption": "A small light-colored puppy sits on a couch with a pink toy.",
+    "image_key": "dev-255-2-img0",
+    "modification_text": "Small dog sit on the couch with pink toy."
+  },
+  "49d8a89b6b45b8947d11fd90": {
+    "reference_caption": "A dining room features a round wooden table with six upholstered chairs under a brass chandelier, positioned next to large windows and sliding glass doors.",
+    "edited_caption": "A dining room features a round wooden table with six upholstered chairs under a brass chandelier, next to windows and sliding glass doors covered with curtains.",
+    "image_key": "dev-249-2-img1",
+    "modification_text": "Shows other windows in doors separating two rooms with curtains for covering them."
+  },
+  "b1339ccaeb964a9d0b36eb87": {
+    "reference_caption": "A Christian Dior Ambre Nuit cologne bottle with a black cap alongside its cylindrical white packaging box against a white background.",
+    "edited_caption": "Several different shapes of Christian Dior cologne containers are lined up neatly against a white background.",
+    "image_key": "dev-897-2-img0",
+    "modification_text": "Show the different shapes of containers lined up."
+  },
+  "83582ce2f973f37d0cdc72dd": {
+    "reference_caption": "A colorful rainbow lorikeet perches on a branch, feeding among bright red bottlebrush flowers against a plain white background.",
+    "edited_caption": "A colorful rainbow lorikeet perches at a different angle on a branch, surrounded by lush green foliage and bright red bottlebrush flowers.",
+    "image_key": "dev-351-1-img1",
+    "modification_text": "Change the angle and add foliage in the background."
+  },
+  "312c386400368644c579dbef": {
+    "reference_caption": "Two rose gold safety pin earrings embellished with small diamonds are placed on a white surface, with one pin open and the other closed.",
+    "edited_caption": "Two plain gold safety pins are placed on a white surface, and both of the pins are completely closed.",
+    "image_key": "dev-14-3-img1",
+    "modification_text": "Unlike the Reference Image, I want the Target Image to show two plain gold safety pins, and both of the pins are closed."
+  },
+  "3b4b517800ae561ac5842c1e": {
+    "reference_caption": "A rectangular patchwork pillow featuring patterned floral fabric panels and gray polka dot fabric, placed against a white brick wall.",
+    "edited_caption": "A glass bottle with fresh fruit placed directly behind it, sitting on a surface against a white brick wall.",
+    "image_key": "dev-525-3-img0",
+    "modification_text": "Change the pillow to a bottle with fruit behind it."
+  },
+  "0756f2ab6fd4a8e6f68eec70": {
+    "reference_caption": "Two views of a black Motorola RAZR flip phone, shown opened with a keypad and closed with a front screen.",
+    "edited_caption": "Two views of a black Motorola RAZR flip phone, shown opened with a keypad and closed with a front screen.",
+    "image_key": "dev-826-2-img1",
+    "modification_text": "Show the coffee maker with the white cup below it."
+  },
+  "6fb528a38fff0f0765c5eca1": {
+    "reference_caption": "A cooked crab body split in half with crab roe is placed on a wooden cutting board, with another crab on a white plate in the background.",
+    "edited_caption": "A cooked crab body split in half with crab roe and sprinkled greens is placed on a white plate on a wooden table.",
+    "image_key": "dev-135-1-img0",
+    "modification_text": "Food is transferred to a plate and greens are added."
+  },
+  "825cf659206bce025aad4331": {
+    "reference_caption": "Three white geese stand in a row on dirt ground in front of a rustic farmyard.",
+    "edited_caption": "A duck with flying wings stands on dirt ground with a blurred background portrait effect.",
+    "image_key": "dev-760-1-img1",
+    "modification_text": "Capture duck with flying wings with good portrait blurred background effect"
+  },
+  "6e57931155828324509ba744": {
+    "reference_caption": "A rectangular pencil case with a blue striped pattern and black zippers sits against a plain white background.",
+    "edited_caption": "Multiple unzipped variant colour pencil cases are displayed together from a different photographic angle against a white background.",
+    "image_key": "dev-50-3-img0",
+    "modification_text": "Change the angle of the photograph and include multiple variant colour pencil cases, must be unzipped"
+  },
+  "f954604ed18b8b0e3c6d7657": {
+    "reference_caption": "A dog sled team of six huskies pulls a red-clad musher across a snowy flat field under a cloudy blue sky.",
+    "edited_caption": "A dog sled team of nine huskies pulls a red-clad musher across a snowy field beneath mountains under a cloudy blue sky.",
+    "image_key": "dev-537-2-img0",
+    "modification_text": "Add mountains in the background and change the number of dogs to nine"
+  },
+  "e3dc3a8c50d408c21088f195": {
+    "reference_caption": "Three vintage glass bottles of Big Boy Beverages with red and white labels stand on a wooden surface in a cluttered workshop.",
+    "edited_caption": "Ten vintage glass bottles of Big Boy Beverages with red and white labels stand on a wooden surface in a cluttered workshop.",
+    "image_key": "dev-1028-1-img1",
+    "modification_text": "Increase the number of bottles to 10"
+  },
+  "6bc7228365c01b2d5177d56a": {
+    "reference_caption": "Four women in white bikinis pose together smiling on a beach with ocean and sky background.",
+    "edited_caption": "Three women and a man in white bikinis and swimwear pose together smiling on a beach with ocean and sky background.",
+    "image_key": "dev-761-2-img1",
+    "modification_text": "Make with linear fashion bikini girls with man in last series"
+  },
+  "214f5639db9972bfa37ee6b3": {
+    "reference_caption": "A fluffy brown chow chow puppy with its tongue sticking out sits centered on a table in front of a person.",
+    "edited_caption": "A fluffy white chow chow puppy with its mouth closed sits centered on a table in front of a person.",
+    "image_key": "dev-1017-3-img0",
+    "modification_text": "The puppy is white, closed mouth"
+  },
+  "d320c1ba2a7b564aefb7f065": {
+    "reference_caption": "A young woman wearing a white bath towel smiles while posing indoors against a plain light-colored wall.",
+    "edited_caption": "Three girls with their backs turned are wearing bikinis while standing indoors against a plain light-colored wall.",
+    "image_key": "dev-893-3-img1",
+    "modification_text": "Give backside image of three girls wearing bikini instead of showing girl in bathing towel"
+  },
+  "13df183474954f0ed75962b3": {
+    "reference_caption": "A large grey shaggy dog lies on top of a person resting on a leather couch indoors.",
+    "edited_caption": "A large grey shaggy dog sits outdoors in a snowy landscape.",
+    "image_key": "dev-37-0-img0",
+    "modification_text": "Show the dog sitting in the snow instead of on top of a person on a couch."
+  },
+  "91ae36e96d1d8d8cad7180b0": {
+    "reference_caption": "A bowl of beige creamy skordalia dip topped with walnut halves in a white ceramic dish.",
+    "edited_caption": "A food dish featuring slices of potatoes arranged to look like roses, presented in a bowl.",
+    "image_key": "dev-187-2-img0",
+    "modification_text": "Shows another food dish with slices of potatoes arranged to look like roses."
+  },
+  "7a491391d56d7ca618cbb14a": {
+    "reference_caption": "A blue jay holding an acorn in its beak stands amidst a bed of colorful autumn leaves on the ground.",
+    "edited_caption": "A wider shot of the blue jay holding an acorn in its beak as it faces slightly more toward the camera amidst autumn leaves.",
+    "image_key": "dev-366-2-img0",
+    "modification_text": "Zoom out and have the bird facing the camera a little more."
+  },
+  "468581deb42c281b647481bd": {
+    "reference_caption": "A spotted hyena walks across sandy ground with sparse green vegetation in the background.",
+    "edited_caption": "A spotted hyena eats an animal carcass on sandy ground with sparse green vegetation in the background.",
+    "image_key": "dev-158-0-img1",
+    "modification_text": "The Target Image shows a hyena eating an animal carcass."
+  },
+  "f3047ee8de30a0f5a0802e8a": {
+    "reference_caption": "A gray Italian Greyhound dog stands alert on a green grass lawn in front of a wooden fence and trees.",
+    "edited_caption": "A Doberman dog stands alert on a green grass lawn in front of a wooden fence and trees.",
+    "image_key": "dev-167-2-img1",
+    "modification_text": "Doberman's head on a background of green grass instead of a gray dog on a background of green grass and a wooden fence"
+  },
+  "33c8bc29cb3373ea6c8af2ca": {
+    "reference_caption": "A trench filled with animal carcasses is dug into a bare dirt field under an overcast sky.",
+    "edited_caption": "A light brick building with a grassy yard and white brick path sits under an overcast sky.",
+    "image_key": "dev-112-2-img1",
+    "modification_text": "The target photo is of a light brick building, home with a grassy yard and white brick path"
+  },
+  "a9ca8d14d1fa1e1f49794f88": {
+    "reference_caption": "A double liquid soap dispenser mounted on a wall, featuring silver-colored plastic bodies and push buttons, with smaller inset images showing the top lock, pushing mechanism, and nozzle.",
+    "edited_caption": "Three consecutive liquid soap dispensers mounted on a wall side by side, featuring silver-colored plastic bodies and push buttons, shown from a different camera position.",
+    "image_key": "dev-282-3-img0",
+    "modification_text": "Show three consecutive filters with different camera position"
+  },
+  "a6cec7632150b2e72beb5d61": {
+    "reference_caption": "A fluffy white Samoyed dog rests lying down on a large fallen log in a forest with tall trees and green grass.",
+    "edited_caption": "A fluffy white Samoyed dog rests lying down with its paws resting on a wooden bench in a forest with tall trees and green grass.",
+    "image_key": "dev-326-2-img1",
+    "modification_text": "Nearest cachrro and resting his paws on a wooden bench."
+  },
+  "f26fe32e45444ebaf30782a8": {
+    "reference_caption": "Two stacked vertical photos show a large white square bookcase against a concrete wall, with empty shelves on top and filled shelves with books spelling 'READ YOUR BOOK CASE' at the bottom.",
+    "edited_caption": "A single photo of a large white square bookcase against a concrete wall, with the shelves at the top filled with books while the bottom shelves are empty.",
+    "image_key": "dev-338-0-img1",
+    "modification_text": "There is only one bookcase and the books are at the top."
+  },
+  "2e6c18c48938d797b514f752": {
+    "reference_caption": "A light yellow Labrador retriever dog sits on green grass next to a white and blue soccer ball.",
+    "edited_caption": "A split screen shows a big fat dog and a small white dog on a leash.",
+    "image_key": "dev-303-2-img1",
+    "modification_text": "Show a split screen of big fat dog and small white dog on a leash."
+  },
+  "0d3623750625fe5b0007eee5": {
+    "reference_caption": "A group of newborn puppies snuggled together inside a white lined basket held by two human hands.",
+    "edited_caption": "A close-up view of newborn puppies huddled inside a white lined basket with human hands gently touching them.",
+    "image_key": "dev-202-3-img1",
+    "modification_text": "Zoom in closer to the puppies and have the persons hands touching a few of them."
+  },
+  "8a1b14d3bc9c407f17ee20a7": {
+    "reference_caption": "A silver Master padlock clasp featuring a round center with the brand name printed on it, set against a plain white background.",
+    "edited_caption": "A silver Master padlock clasp featuring a black center with the brand name printed on it, set against a plain white background.",
+    "image_key": "dev-128-3-img0",
+    "modification_text": "Show a single lock with a black center."
+  },
+  "dd83253cf9ae45557ce59e0a": {
+    "reference_caption": "A tricolor corgi puppy with large upright ears and dark eyes lies on a grey couch.",
+    "edited_caption": "A tricolor corgi puppy with its ears at rest and bright blue eyes gazes forward on a grey couch.",
+    "image_key": "dev-495-2-img0",
+    "modification_text": "Place dog with ears at rest, Change to bright blue eyes and focus on dog's eyes"
+  },
+  "4eb39593350b2dd05b539ef6": {
+    "reference_caption": "A living room with a green velvet sofa, a black armchair, a wooden desk, and a bookshelf against a wood-paneled wall.",
+    "edited_caption": "A living room with a green velvet sofa, a black armchair, a wooden desk, a bookshelf, and a lamp placed next to the television.",
+    "image_key": "dev-277-1-img1",
+    "modification_text": "Put a lamp next to the television."
+  },
+  "4df941cb1867fa7c5bab4db9": {
+    "reference_caption": "two baboons standing on the grass land and facing each other angrily with open mouths.",
+    "edited_caption": "a baboon walking alone on the grass land without any other monkeys.",
+    "image_key": "dev-707-2-img0",
+    "modification_text": "a monkey walking on grass land and not fighting with other monkey"
+  },
+  "6c6ca4c565b701977e18b9a5": {
+    "reference_caption": "A four-poster canopy bed with sheer white curtains is centered in a bedroom with a nightstand and lamp.",
+    "edited_caption": "A four-poster canopy bed without curtains and lights is centered in a bedroom with a nightstand and lamp.",
+    "image_key": "dev-134-0-img1",
+    "modification_text": "remove the curtains and the lights"
+  },
+  "2defb17e5dcc5aa4775f850e": {
+    "reference_caption": "A white paper coffee cup with a brown cardboard sleeve sits on a wooden table inside a cafe with people in the background.",
+    "edited_caption": "A tall burgundy paper coffee cup with stars and a brown cardboard sleeve and a white lid sits on a wooden table inside a cafe.",
+    "image_key": "dev-1032-3-img0",
+    "modification_text": "there was a white cup with a brown label - now a tall burgundy cup with stars with a brown label and a white lid"
+  },
+  "1a933f5eab83d80591511ad3": {
+    "reference_caption": "A well-lit home office and bedroom featuring a large wooden bookshelf divider, an office desk with a computer, and hardwood flooring.",
+    "edited_caption": "A modern home office and bedroom with a black-designed bookshelf divider, a contemporary desk setup, and people present in the room.",
+    "image_key": "dev-388-3-img1",
+    "modification_text": "change the decoration to modern style with black design, add some people"
+  },
+  "7f0b42660323956dcf188c93": {
+    "reference_caption": "A spotted hyena rests on its side in the grass in front of a large log.",
+    "edited_caption": "A warthog runs across sandy ground in front of a large log.",
+    "image_key": "dev-93-2-img0",
+    "modification_text": "Remove hyenas, Add warthog running over sandy ground"
+  },
+  "994192d20e57ca7f8752fc25": {
+    "reference_caption": "A single white pelican with a long colorful beak stands facing forward on green grass.",
+    "edited_caption": "Two white pelicans with long colorful beaks stand close together on green grass, facing each other in an argument.",
+    "image_key": "dev-330-2-img1",
+    "modification_text": "Have the pelican argue with another pelican"
+  },
+  "94d752807b5c54b36b7cb46c": {
+    "reference_caption": "A promotional picture of e.l.f. lip gloss in 'Rouge Radiance' showing the closed bottle, open applicator wand, color swatch, and brand logo against a plain white background.",
+    "edited_caption": "Randomly arranged brushes and lipsticks lie scattered on a pale white surface.",
+    "image_key": "dev-180-3-img1",
+    "modification_text": "Make randomly arranged brushes with lip sticks in pale white surface rather giving cosmetics cover picture"
+  },
+  "c29422c0b9287d2e4a935256": {
+    "reference_caption": "A black convertible sports car parked on a paved lot with a concrete wall and buildings in the background.",
+    "edited_caption": "An orange convertible sports car parked on a paved lot with snowy mountains in the background.",
+    "image_key": "dev-641-2-img1",
+    "modification_text": "Goes from a black car to an orange car parked up with snowy mountains in the background."
+  },
+  "5d980619de7d8abd1be0f41b": {
+    "reference_caption": "A colorful rainbow lorikeet with blue head and green wings yawns widely while perched on a dark wooden rail against a blurred green background.",
+    "edited_caption": "Two similar colorful rainbow lorikeets are huddled together and perched on the edge of a dark wooden rail against a blurred green background.",
+    "image_key": "dev-265-3-img1",
+    "modification_text": "Shows two similar parrots huddled together perched on the edge of a wooden rail."
+  },
+  "74e2f3f78b4a5059fcfded37": {
+    "reference_caption": "Two plastic bottle snowmen decorated with felt scarves and buttons stand side by side on a carpeted floor.",
+    "edited_caption": "A single coffee cup with a plus sign and lid stands on a carpeted floor.",
+    "image_key": "dev-444-3-img0",
+    "modification_text": "Change the two bottles to a single coffee cup, plus sign and lid"
+  },
+  "2558cb644cc2d986460dfadd": {
+    "reference_caption": "A golden spoon holds a scoop of brown cookie dough with chocolate chips, resting on a white surface scattered with oat flakes.",
+    "edited_caption": "The brown cookie dough is stuffed inside a piece of bread, placed next to another plate containing food on a white surface.",
+    "image_key": "dev-337-1-img0",
+    "modification_text": "The food is stuffed in a bread and another plate of food is an addition."
+  },
+  "b2bc4dfa428e08d18394cf4c": {
+    "reference_caption": "Two greyhound dogs run fast across a grassy lawn.",
+    "edited_caption": "Two greyhound dogs check out the dead on the grass.",
+    "image_key": "dev-167-1-img1",
+    "modification_text": "Two animals check out the dead on the grass."
+  },
+  "ee254ddca615dca0e489086f": {
+    "reference_caption": "a gray italian greyhound dog with closed eyes is curled up sleeping against a black and striped surface.",
+    "edited_caption": "a smaller gray italian greyhound dog with wide open eyes is curled up awake against a black and striped surface.",
+    "image_key": "dev-350-3-img1",
+    "modification_text": "shows a smaller dog with eyes open"
+  },
+  "830ef9d58a78a0baefd1010b": {
+    "reference_caption": "A brown emu stands on stony ground amidst low bushes and a fallen log.",
+    "edited_caption": "A large white bird with two small white baby birds in a nest on the ground.",
+    "image_key": "dev-112-2-img0",
+    "modification_text": "The target photo has a largre white bird with two small white baby birds in a nest on the ground."
+  },
+  "d68f2089c6b284efc5e6cec6": {
+    "reference_caption": "A detailed photograph of a stingray viewed from above against a plain background.",
+    "edited_caption": "A realistic underwater photograph of the stingray swimming gracefully in the ocean.",
+    "image_key": "dev-276-1-img1",
+    "modification_text": "Focus on the stingray as it swims in the ocean."
+  },
+  "8d9e177b7240a34eb5e3e4b8": {
+    "reference_caption": "A penguin on snowy ground holds a fish in its beak near water.",
+    "edited_caption": "A different species of penguin walks out of water onto snowy ground.",
+    "image_key": "dev-172-0-img0",
+    "modification_text": "Remove the fish in mouth, different species of penguin, walking out of water"
+  },
+  "7e1abbe047539a4ac093d3a5": {
+    "reference_caption": "A silver flip phone is submerged in a clear plastic container of water, with a hand pressing its keypad buttons.",
+    "edited_caption": "A television screen displays colorful test color bars.",
+    "image_key": "dev-215-3-img1",
+    "modification_text": "Show the color bars on a television screen."
+  },
+  "eb479033e358d3a9a24d376d": {
+    "reference_caption": "A black dragon with large wings stands in a dense, flooded forest with standing water, trees, and mossy hummocks.",
+    "edited_caption": "A closer shot of a black dragon with large wings in a dense, flooded forest with a blurred background.",
+    "image_key": "dev-105-2-img0",
+    "modification_text": "It is closer shot with a blurred background."
+  },
+  "bae06c17da3b60fe2788cd28": {
+    "reference_caption": "A red Coca-Cola vending machine filled with rows of dark and red bottled drinks against a plain white background.",
+    "edited_caption": "A red vending machine filled with bulk stacks of soft tissue papers instead of bottled drinks against a white background.",
+    "image_key": "dev-804-0-img1",
+    "modification_text": "Target on bulk of tissue papers rather making with bulk of coke bottles"
+  },
+  "fefcc11336472561449170a6": {
+    "reference_caption": "A close-up photograph shows a fluffy brown chow chow dog chewing on a bone outdoors in the grass with a brick structure in the background.",
+    "edited_caption": "A wider-angle photograph shows the same fluffy brown chow chow dog resting further away, sleeping on the grass with its face turned to the side.",
+    "image_key": "dev-191-0-img0",
+    "modification_text": "Dog more distant and sleeping with his face to the side."
+  },
+  "d1b3a3a09a640634a307b4ef": {
+    "reference_caption": "A close-up photograph of hands playing a dark metallic saxophone, showing keys and valves against a dark background.",
+    "edited_caption": "A close-up photograph of disassembled saxophone parts spread apart, showing the keys, tubes, and valves laid against a dark background.",
+    "image_key": "dev-204-3-img0",
+    "modification_text": "Take apart the flute."
+  },
+  "ff461f9ffa35e50f4c039e2e": {
+    "reference_caption": "a leopard leaps through the air toward a warthog in a dirt and brush environment",
+    "edited_caption": "a lion leaps through the air toward a warthog in a dirt and brush environment",
+    "image_key": "dev-203-3-img0",
+    "modification_text": "similar environment but change to lions"
+  },
+  "dc70c8aecb8a879bea111ffe": {
+    "reference_caption": "People sit on wooden church pews inside a stone cathedral with arched pillars and religious artwork.",
+    "edited_caption": "People sit on wooden chairs inside a dimly lit restaurant setting with stone walls and arched architecture.",
+    "image_key": "dev-1026-2-img1",
+    "modification_text": "Change the church interior to a bar, restaurant setting"
+  },
+  "50ec7c58278d22188379ef4a": {
+    "reference_caption": "A woman wearing a white shirt and a flower-adorned hat drives a small horse pulling a wooden cart on a dirt track against a white fence.",
+    "edited_caption": "A man wearing a black suit and hat drives a large fancy white carriage pulled by a horse facing the opposite direction on a dirt track.",
+    "image_key": "dev-938-0-img1",
+    "modification_text": "Change to a large fancy white carriage, facing the opposite direction, must include man in a black suit and hat instead of a woman"
+  },
+  "fb8696757ceb232f627f247a": {
+    "reference_caption": "A close-up portrait of a fluffy golden-brown chow chow dog with a blue tongue and dark nose.",
+    "edited_caption": "A fluffy golden-brown chow chow dog with a blue tongue and dark nose laying on a car seat.",
+    "image_key": "dev-49-0-img0",
+    "modification_text": "Shows a similar dog laying on a car seat."
+  },
+  "19c3d71f6c32536832c9dba4": {
+    "reference_caption": "A top-down view of fried calamari rings and a lemon wedge on a white plate.",
+    "edited_caption": "A top-down view of fried calamari rings, a lemon wedge, and a spoon with peanut butter on a white plate.",
+    "image_key": "dev-104-1-img0",
+    "modification_text": "Scoop up some peanut butter with a spoon and place it down on the left of the cup."
+  },
+  "50a2b07f4905300fde53db70": {
+    "reference_caption": "A young woman wearing a white tank top wipes her face with a white towel near a bathroom sink.",
+    "edited_caption": "A young woman wearing a white tank top reads a menu at the table.",
+    "image_key": "dev-893-2-img0",
+    "modification_text": "Read a menu at the table."
+  },
+  "3e9439c269a9ffae2480b734": {
+    "reference_caption": "A vertical metal soda can of Pepsi Raging Razzberry features a blue background with red stripes, a Pepsi logo, and raspberry graphics against a solid blue backdrop.",
+    "edited_caption": "A tall glass soda bottle of Pepsi Raging Razzberry features a blue label with red stripes, a Pepsi logo, and raspberry graphics against a solid blue backdrop.",
+    "image_key": "dev-1028-2-img1",
+    "modification_text": "the target is a pepsi bottle"
+  },
+  "838ef1d3493c0c4b685d1ced": {
+    "reference_caption": "A mountain biker wearing a blue shirt and knee pads stands over a muddy black bicycle outdoors.",
+    "edited_caption": "A cyclist wearing a blue shirt and knee pads stands in an outdoor setting without a bicycle, getting ready for the road.",
+    "image_key": "dev-236-2-img1",
+    "modification_text": "cyclist in outfit without a bike instead of the same but on a black bike getting ready for the road"
+  },
+  "99558ce19ef328ad205b7170": {
+    "reference_caption": "A large white dog lying on the floor of a van with a small tabby cat nestled against its front legs.",
+    "edited_caption": "A young white puppy lying on the floor of a van with its tongue sticking out, without any cat.",
+    "image_key": "dev-414-1-img0",
+    "modification_text": "Remove the catand make the dog younger with his tongue out"
+  },
+  "529ba833ec88f6e6ac9675e6": {
+    "reference_caption": "A grey puppy with a white chest patch stands on a white surface against a wooden wall.",
+    "edited_caption": "A black dog sits on a tiled floor against a wooden wall.",
+    "image_key": "dev-205-0-img1",
+    "modification_text": "Black dog sits on a tiled floor."
+  },
+  "f598f23e95cbe5d06eac710a": {
+    "reference_caption": "A muscular male gorilla sits facing the camera against a background of foliage and a rock wall.",
+    "edited_caption": "A monkey is eating food in a dense forest.",
+    "image_key": "dev-216-0-img1",
+    "modification_text": "Target on feeding monkey in dense forest rather showing male monkey into scene"
+  },
+  "07bce5f45d2c98cca75eb9d3": {
+    "reference_caption": "A vintage-style illustration shows a large herd of zebras and gnus grazing together in an open grassy savanna with scattered acacia trees in the background.",
+    "edited_caption": "A vintage-style illustration shows a large herd of zebras, gnus, and grey and black vultures mingling together in an open grassy savanna with scattered acacia trees in the background.",
+    "image_key": "dev-547-3-img0",
+    "modification_text": "make volture colour grey and black"
+  },
+  "5fd3ad6c2d8ca604d36aa942": {
+    "reference_caption": "A person in a light blue tank top and dark pants kneels on green grass while petting a standing tan greyhound dog in a fenced outdoor enclosure.",
+    "edited_caption": "A tan greyhound dog stands on green grass in a fenced outdoor enclosure with the person standing further away in the background.",
+    "image_key": "dev-167-3-img0",
+    "modification_text": "put the human in background"
+  },
+  "2b1812944111e6a0d7eafc91": {
+    "reference_caption": "Two brown stingrays are on the sandy seafloor eating open oysters.",
+    "edited_caption": "Two brown stingrays are on the sandy seafloor eating open oysters with the surface of the water visible at the very top of the image.",
+    "image_key": "dev-1004-1-img0",
+    "modification_text": "Make the surface of the water visible at the very top of the image"
+  },
+  "d8ff5d2f20e445c6d4ede603": {
+    "reference_caption": "A light brown corgi wearing a harness stands on a large rock outdoors with its tongue out.",
+    "edited_caption": "A light brown corgi stands in a side-on view on dry ground.",
+    "image_key": "dev-605-1-img1",
+    "modification_text": "Change to side-on view of light brown dog on dry ground"
+  },
+  "41d9f11810f4cd1947152b33": {
+    "reference_caption": "A red 2015 Porsche 911 Carrera GTS convertible parked on a flat gray surface.",
+    "edited_caption": "A blue 2015 Porsche 911 Carrera GTS convertible parked on a flat gray surface.",
+    "image_key": "dev-667-2-img1",
+    "modification_text": "Change the colour of the car to blue"
+  },
+  "f1e427c1bc20cb81771fd181": {
+    "reference_caption": "A light brown dingo sleeps peacefully on a sandy desert ground outdoors.",
+    "edited_caption": "A light brown dingo and two different animals are attacking prey on the sandy desert ground.",
+    "image_key": "dev-359-1-img0",
+    "modification_text": "2 more of different type of animal, attacking prey"
+  },
+  "4736bbee37db5c6198405dbb": {
+    "reference_caption": "Two pelicans with open beaks near water and green plants.",
+    "edited_caption": "A white bird glides across the blue water.",
+    "image_key": "dev-330-2-img0",
+    "modification_text": "White bird glides across the blue water."
+  },
+  "29834bc21a65c8aaa2ce92e5": {
+    "reference_caption": "A smiling woman in a black tank top and jeans holds up a large brown glass bottle against a white background.",
+    "edited_caption": "A smiling woman in a black tank top and jeans drinks from the neck of a clear glass bottle against a white background.",
+    "image_key": "dev-510-2-img1",
+    "modification_text": "Clearer bottle and the woman is drinking at the neck."
+  },
+  "55b9be1200362f8d9d233047": {
+    "reference_caption": "A close-up photograph of a brown puppy with a black muzzle and pointy ears showing its teeth while lying on a light-colored blanket.",
+    "edited_caption": "A brown puppy with a black muzzle stands in a green yard with a tree behind it.",
+    "image_key": "dev-778-3-img1",
+    "modification_text": "Dog stands in the yard with behind behind it."
+  },
+  "9d550bc967f83b365836ebdb": {
+    "reference_caption": "A white plate holds various gummy candies shaped like fast food items including french fries, a hamburger, a cola bottle, hot dogs, and a pizza.",
+    "edited_caption": "A white plate holds various gummy candies shaped like fast food items including french fries, a hamburger, a cola bottle, hot dogs, and a flat breakfast pizza.",
+    "image_key": "dev-1002-3-img0",
+    "modification_text": "The target photo has a flat breakfast pizza."
+  },
+  "6181591b3fca8cc4a08573ef": {
+    "reference_caption": "A wooden door features a complex brass maze lock with a chain, an ornate brass hinge, and a golden knob.",
+    "edited_caption": "A wooden door features a singular rounded vintage metal padlock mounted near the frame, with a golden knob below.",
+    "image_key": "dev-117-3-img1",
+    "modification_text": "Change to a singular vintage metal padlock, must be rounded"
+  },
+  "dc1f244b9bbcc8cca6ea1969": {
+    "reference_caption": "Three black and tan cocker spaniel puppies sit together inside a blue plastic dog bed against a green background.",
+    "edited_caption": "One black and tan cocker spaniel puppy sits alone inside a blue plastic dog bed accompanied by several colorful stuffed animals against a green background.",
+    "image_key": "dev-166-2-img0",
+    "modification_text": "Reduce the number of puppies to one puppy with stuffed animals"
+  },
+  "85eca44ab271f4c7a6400fea": {
+    "reference_caption": "A framed decorative wall hanging and a towel rack with brown and white towels are mounted on a beige wall.",
+    "edited_caption": "A person wears a safety pin earring in their ear, set against a neutral background.",
+    "image_key": "dev-213-3-img1",
+    "modification_text": "Show the safety pin earing in the ear."
+  },
+  "20409f799ce0503f709c1134": {
+    "reference_caption": "A scuba diver in a black wetsuit with scuba gear explores the blue ocean floor next to a large jellyfish and rocky reef.",
+    "edited_caption": "A snorkeler in a black and red bikini approaches a stingray swimming near the blue ocean floor and rocky reef.",
+    "image_key": "dev-1042-0-img0",
+    "modification_text": "The target photo is of a snorkeler in a black and red bikini approaching a stingray."
+  },
+  "8fc8bf495237f2331e7d5ec7": {
+    "reference_caption": "A light brown dog lies stretched out on a black bed next to a black pillow.",
+    "edited_caption": "A light brown dog sits on the wood floor next to a black bed.",
+    "image_key": "dev-22-1-img0",
+    "modification_text": "Dog sits on the wood floor."
+  },
+  "aee0fd942601beea7d4fb014": {
+    "reference_caption": "An orange Range Rover convertible parked on a snowy mountain landscape under a clear blue sky.",
+    "edited_caption": "An orange Range Rover convertible parked on a snowy mountain landscape under a clear blue sky.",
+    "image_key": "dev-1009-2-img1",
+    "modification_text": "Show the convertible against the snowy mountain."
+  },
+  "bdb346dacdbf35497a970784": {
+    "reference_caption": "A muscular man in a gym holding a blue kettlebell while squatting, with a blue vinyl-coated kettlebell in the foreground and exercise equipment in the background.",
+    "edited_caption": "A woman lifting dumbbells in a gym, shown in two different positions during her workout, with exercise equipment in the background.",
+    "image_key": "dev-1049-1-img0",
+    "modification_text": "Show two positions of the woman lifting dumb bells."
+  },
+  "c1edb887b05cdf32e1b020af": {
+    "reference_caption": "Two blue-and-yellow macaws lie inside a woven basket as a person's hand pets one of them near a toy and cloth.",
+    "edited_caption": "Two different species of birds lie inside a woven basket without any human interaction or hand touching them.",
+    "image_key": "dev-1021-0-img0",
+    "modification_text": "Different species of birds and no human interaction"
+  },
+  "96ff232f48be974f38e05b45": {
+    "reference_caption": "A person in a red hat and white vest drives a sled pulled by two huskies across snowy terrain with buildings and trees in the background.",
+    "edited_caption": "A person in a red hat and white vest drives a sled pulled by two huskies running in a different direction across snowy terrain with trees in the background.",
+    "image_key": "dev-455-0-img1",
+    "modification_text": "Change the angle that the dogs are running and remove the buildings in the background."
+  },
+  "d657b9fa3df27fb4d123dfb0": {
+    "reference_caption": "A traditional Ukrainian whitewashed house with a thatched roof stands behind a woven wooden fence under a clear blue sky.",
+    "edited_caption": "A table with a red tablecloth is placed in front of the traditional whitewashed house with a thatched roof behind a woven wooden fence.",
+    "image_key": "dev-763-0-img0",
+    "modification_text": "Put a table with red table cloth in front of the house."
+  },
+  "9058b2bd48cab9ddd35c1513": {
+    "reference_caption": "A 3x3 grid of nine vintage television sets with gray screens arranged neatly against a plain background.",
+    "edited_caption": "A dense grid of many different vintage television sets, all powered on and glowing against a plain background.",
+    "image_key": "dev-1014-3-img1",
+    "modification_text": "More TVs, they are different and are all turned on"
+  },
+  "1309bf9ff8924ed3c2622bbd": {
+    "reference_caption": "A silver Chevrolet Camaro coupe is parked on asphalt with a concrete wall and trees in the background during daytime.",
+    "edited_caption": "An orange Chevrolet Camaro coupe is parked on asphalt with landscape mountains in the background during daytime.",
+    "image_key": "dev-528-2-img0",
+    "modification_text": "make car orange, keep only landscape mountains in the background."
+  },
+  "ed97ee812047763c74aaf3c8": {
+    "reference_caption": "A crowd of graduates in black caps and gowns seated indoors, with various creative architectural models mounted on their mortarboards.",
+    "edited_caption": "Two graduates in black caps and gowns face each other, wearing architectural models on their mortarboards.",
+    "image_key": "dev-340-1-img1",
+    "modification_text": "Focus only on two of them and put them facing each other"
+  },
+  "7f6e0631ce0b259dd944a616": {
+    "reference_caption": "A black pug sleeping peacefully with its tongue slightly sticking out in a patterned dog bed on a wooden floor.",
+    "edited_caption": "A lighter-colored fawn pug sleeping peacefully with its tongue slightly sticking out in a patterned dog bed on a wooden floor.",
+    "image_key": "dev-319-3-img1",
+    "modification_text": "Lighter dog and two scenes."
+  },
+  "ebbc881ce828fc414cb774c3": {
+    "reference_caption": "A single black seal with sand on its face lies flat on a light-colored sandy beach.",
+    "edited_caption": "Three black seals with sand on their faces sit down together on a light-colored sandy beach and open their mouths.",
+    "image_key": "dev-29-1-img1",
+    "modification_text": "Three seals sitting down together and opened their mouths."
+  },
+  "6751df286b78ef6e3349bb4b": {
+    "reference_caption": "A light brown dog with a curled tail stands on dry grass, wearing a leash.",
+    "edited_caption": "An aggressive light brown dog with bared teeth and a curled tail stands on dry grass, wearing a leash.",
+    "image_key": "dev-609-3-img1",
+    "modification_text": "be a more aggressive dog."
+  },
+  "b3184affffab2981942fcb2f": {
+    "reference_caption": "Three women in patterned bikinis walk together along a sandy beach near the ocean under a blue sky.",
+    "edited_caption": "Three different women in all white bikinis pose around a hamburger on a sandy beach near the ocean under a blue sky.",
+    "image_key": "dev-207-3-img1",
+    "modification_text": "Shows three other women in all white bikinis posed around a hamburger."
+  },
+  "3662b3629c280543d3b82651": {
+    "reference_caption": "A fluffy white puppy lying on a brown leather couch next to a yellow patterned pillow with its tongue out.",
+    "edited_caption": "A small Pomeranian dog resting gently inside a woman's hand instead of on the ground.",
+    "image_key": "dev-375-0-img0",
+    "modification_text": "Pomeranion in womans hand rather making in ground"
+  },
+  "69cdcc8473316a589626a872": {
+    "reference_caption": "A group of pugs runs across a grassy field in an outdoor park, watched by people standing in the background.",
+    "edited_caption": "A group of pugs and a llama run across a grassy field in an outdoor park, watched by people standing in the background.",
+    "image_key": "dev-108-3-img1",
+    "modification_text": "Shoe llama."
+  },
+  "1312759b9b8838795b1cca2b": {
+    "reference_caption": "A layered deep-dish pizza pie with a slice cut out, showcasing internal layers of crust, cheese, and pepperoni, sitting on a white plate against a white background.",
+    "edited_caption": "A bowl of mashed potatoes sits on a table with a spoon placed behind it, against a simple background.",
+    "image_key": "dev-47-2-img1",
+    "modification_text": "Change the pizza pie to a bowl of mashed potatoes on a table with a spoon behind them."
+  },
+  "c619938e75401a4ebc9ea0c0": {
+    "reference_caption": "Four corgi dogs sit happily together in the back seat of a car equipped with a gray protective cover.",
+    "edited_caption": "A single corgi dog sits happily in an open grassy field during daylight.",
+    "image_key": "dev-605-2-img1",
+    "modification_text": "Instead of four dogs, just one, and in the field"
+  },
+  "4af05caaff32047d4d6e35ae": {
+    "reference_caption": "A small black seal pup sits upright on a grey concrete surface indoors.",
+    "edited_caption": "A black dog lays down on a blue blanket.",
+    "image_key": "dev-29-2-img0",
+    "modification_text": "A black dog laying down on a blue blanket."
+  },
+  "2c2e2ae309065784db9564dc": {
+    "reference_caption": "A giant panda sits upright on green grass leaning against bamboo stalks while waving its paw near its face.",
+    "edited_caption": "A giant panda rests its head on an object while being photographed from a closer angle on green grass near bamboo stalks.",
+    "image_key": "dev-230-1-img0",
+    "modification_text": "Make the center panda rest head on an object and take the shot from a closer angle."
+  },
+  "91b8876e59bd3a36ec0a20a7": {
+    "reference_caption": "Three brown ibex stand on a grassy mountain ridge in front of snow-capped peaks and a glacier.",
+    "edited_caption": "Two brown ibex stand on a rocky mountain ridge in front of snow-capped peaks and a glacier.",
+    "image_key": "dev-132-3-img0",
+    "modification_text": "Remove one of the animals and have them standing on a rock."
+  },
+  "da15be0a1a07f6a2ec3c9196": {
+    "reference_caption": "A black vintage Zenith CRT television sits on a cardboard sheet indoors, featuring a dark reflective glass screen.",
+    "edited_caption": "A black vintage Zenith CRT television sits on a cardboard sheet indoors, featuring a blue sky filled with clouds on its screen.",
+    "image_key": "dev-170-3-img0",
+    "modification_text": "Show clouds in the blue sky on the monitor."
+  },
+  "699db23696676511a87ac53e": {
+    "reference_caption": "An orange cat is cuddling and grooming a group of sleeping baby ferrets on a soft white blanket.",
+    "edited_caption": "Several dogs and a bird are cuddling and interacting on a soft white blanket instead of a cat with animal babies.",
+    "image_key": "dev-398-1-img0",
+    "modification_text": "dogs along with a bird and not cat with animal babies"
+  },
+  "60a0d186e6d583bca340bab3": {
+    "reference_caption": "A close-up photograph of a fluffy golden-brown chow chow dog with a ferocious expression and its tongue out.",
+    "edited_caption": "A close-up photograph of a fluffy golden-brown chow chow dog with an innocent face outdoors in a snowy region.",
+    "image_key": "dev-49-2-img1",
+    "modification_text": "Make dog to have innocent face in snow region rather to show ferocious face"
+  },
+  "fd3077f58b71a4ad54445f0c": {
+    "reference_caption": "Three alpine ibex are on a grassy mountain ridge with snow-capped peaks and a glacier in the background.",
+    "edited_caption": "An alpine ibex with very long screwlike horns lies on a dirt cliff with snow-capped mountains in the background.",
+    "image_key": "dev-132-3-img0",
+    "modification_text": "The target photo has a fatter animal with very long, screwlike horns, laying on a dirt cliff."
+  },
+  "d81ae0e8f5f1a68f4eca71f7": {
+    "reference_caption": "A pair of green camouflage ski mittens with black leather palms and zipper pocket stands upright against a plain background.",
+    "edited_caption": "A rectangular bag with a red dot on the front stands upright against a plain background.",
+    "image_key": "dev-268-1-img1",
+    "modification_text": "Show the rectangular bag with red dot on the front."
+  },
+  "c41c0b1e2dcdafb2ef1433da": {
+    "reference_caption": "A man and two children watch a black water buffalo graze on lush green grass in a rural field.",
+    "edited_caption": "A single elephant grazes on lush green grass in a rural field without any people present.",
+    "image_key": "dev-385-1-img1",
+    "modification_text": "Remove the humans and change the cattle to an elephant"
+  },
+  "6830187da95c460724176da8": {
+    "reference_caption": "A light brown dog is sitting on the grass in a wooded area.",
+    "edited_caption": "A white dog is standing on four legs on the grass in a wooded area, shown in a side pose.",
+    "image_key": "dev-345-1-img1",
+    "modification_text": "Dog is whiter, standing on four legs , not sitting like the other one and side pose of the dog."
+  },
+  "af387ef170baf2e38f9b4d13": {
+    "reference_caption": "A bowl of cookie dough with chocolate chips and a spoon with dough are placed on a white marble countertop.",
+    "edited_caption": "A bowl of cookie dough with chocolate chips and lemon slices, alongside a spoon with dough, is placed on a white marble countertop.",
+    "image_key": "dev-337-0-img0",
+    "modification_text": "Put lemon slices on the plate."
+  },
+  "b7cdf66817918e0ae3f7d6ee": {
+    "reference_caption": "Two spotted hyenas feeding on a wildebeest carcass in an open savannah landscape.",
+    "edited_caption": "A dog playing in a garden area.",
+    "image_key": "dev-505-3-img0",
+    "modification_text": "Make out with dog playing in garden area rather making with wild animal in forest"
+  },
+  "ef84d602a01b8ea2f773165d": {
+    "reference_caption": "A white AmLactin moisturizing body lotion bottle with a green pump dispenser stands upright against a black background.",
+    "edited_caption": "A white marbled soap dispenser stands upright against a black background.",
+    "image_key": "dev-1050-3-img0",
+    "modification_text": "change hand sanitizer to marbled soap dispenser"
+  },
+  "5a7f8b85533f06c169cb24ef": {
+    "reference_caption": "A group of young baboons play and climb on white rocks in a grassy field on a sunny day.",
+    "edited_caption": "A group of young baboons play and climb on white rocks surrounded by tall green grass on a sunny day.",
+    "image_key": "dev-189-2-img1",
+    "modification_text": "Surround the birds on the rock with grass."
+  },
+  "3abe50424dfe544e699d7450": {
+    "reference_caption": "A blue jay stands on colorful autumn leaves on the ground, holding an acorn in its beak.",
+    "edited_caption": "A wide shot shows one parrot facing away from the camera, perched on a tree and displaying its backside.",
+    "image_key": "dev-366-2-img0",
+    "modification_text": "Make far away shot on one parrot facing away camera on tree instead showing its backside"
+  },
+  "e7f89e28ab2b890880d179d1": {
+    "reference_caption": "A fluffy brown puppy with dark brindle markings sits on a leather couch with people behind it.",
+    "edited_caption": "A parent dog and a fluffy brown puppy sit together on the ground outdoors.",
+    "image_key": "dev-484-2-img0",
+    "modification_text": "Make with parent and puppy dog in ground rather making one in couch"
+  },
+  "3fb2a28d3c66362683883f0f": {
+    "reference_caption": "Two young girls with updo hairstyles pose in matching sleeveless tops and underwear against a plain light gray background.",
+    "edited_caption": "Two older women with updo hairstyles pose in different bathing suits against a plain light gray background.",
+    "image_key": "dev-220-2-img1",
+    "modification_text": "Older women and different bathing suits"
+  },
+  "1cf47cc1a525fc2e6def4299": {
+    "reference_caption": "Ten pugs wearing colorful outfits sit and pose on a wooden park bench in front of green foliage.",
+    "edited_caption": "Five pugs wearing colorful outfits sit and pose on a wooden park bench in front of a neutral indoor wall.",
+    "image_key": "dev-293-3-img1",
+    "modification_text": "Fewer number of dogs in the same position but a different background."
+  },
+  "63491cad9b9f5b9c81530fdf": {
+    "reference_caption": "A group of multiple brown baboons are gathered across a paved road running through a grassy savanna under an overcast sky.",
+    "edited_caption": "A small group of brown baboons are gathered across green fields running through a grassy savanna under an overcast sky.",
+    "image_key": "dev-189-2-img0",
+    "modification_text": "remove road and replace with green fields, reduce monkeys in scene"
+  },
+  "791a4aed87320391a8ce824f": {
+    "reference_caption": "A lion is surrounded and attacked by multiple spotted hyenas in a dry grassy savannah.",
+    "edited_caption": "Two animals hunt their prey in the wild, surrounded by dry grass and sparse bushes.",
+    "image_key": "dev-3-0-img1",
+    "modification_text": "Two animals hunt their prey in the wild."
+  },
+  "cef7287e10c3a0d159ac0e99": {
+    "reference_caption": "A detailed top-down view of a model electric train with a cream and blue body, weathered roof details, and overhead catenary wires.",
+    "edited_caption": "A detailed top-down view of a model electric train with a cream and blue body, showing the back end of another green train nearby.",
+    "image_key": "dev-313-2-img1",
+    "modification_text": "Shows the back end of another train that is green."
+  },
+  "ed9fedb4d182b5abe484ae05": {
+    "reference_caption": "A brindle French Bulldog stands on green grass with its tongue sticking out of its mouth.",
+    "edited_caption": "A brindle French Bulldog stands on green grass with its mouth closed and tongue inside, viewed from a different angle.",
+    "image_key": "dev-367-3-img1",
+    "modification_text": "The tongue of the pup that stuck out of the mouth is missing and is shot from a different angle."
+  },
+  "96ade9c9793b8ac932563dfd": {
+    "reference_caption": "A hand holds a white smartphone displaying Japanese text against a dark background.",
+    "edited_caption": "A hand holds a test tube filled with liquid against a dark background.",
+    "image_key": "dev-215-2-img0",
+    "modification_text": "Target with test tube filled with liquid rather with mobile display"
+  },
+  "4ddcda37b5a99777740772aa": {
+    "reference_caption": "A single blue macaw perches atop lush green palm fronds with foliage and a wall in the background.",
+    "edited_caption": "Multiple blue colored parrots are eating something while perching atop lush green palm fronds with foliage in the background.",
+    "image_key": "dev-209-1-img1",
+    "modification_text": "blue colored parrots  eating something"
+  },
+  "97f2fe847bf68b159fb7e456": {
+    "reference_caption": "A double wall-mounted soap dispenser with silver finish and transparent containers is featured against a plain background, with three inset photos showing details.",
+    "edited_caption": "Two wider white wall-mounted soap dispensers with clear areas showing the soap are displayed against a plain background.",
+    "image_key": "dev-282-3-img0",
+    "modification_text": "Shows two other soap dispensers that are wider and white with a clear area where the soap is visible."
+  },
+  "cf3fa1632cbe72fcf9ebccfa": {
+    "reference_caption": "Four different skincare products including jars and a pump bottle are arranged in a row against a light pink background.",
+    "edited_caption": "A single scent bottle with a black cap stands against a light pink background.",
+    "image_key": "dev-272-1-img0",
+    "modification_text": "Show one scent bottle with black cap rather with multiple products"
+  },
+  "b17fa899b8fa2d0ebe7680ad": {
+    "reference_caption": "A snow-covered city street features parked cars covered in deep snow, a red snowplow truck, and people shoveling snow in the foreground.",
+    "edited_caption": "A snow-covered city street features parked cars covered in deep snow and a red snowplow truck, without any people shoveling snow.",
+    "image_key": "dev-369-3-img1",
+    "modification_text": "People and cars in snow changed to car in snow."
+  },
+  "752ce147f43b76db33a6794f": {
+    "reference_caption": "A blue electric locomotive labeled 'The Blue Train' and 20 031 pulls a long blue train on railway tracks in a mountainous landscape.",
+    "edited_caption": "A gray electric locomotive labeled 20 031 pulls a long gray train on railway tracks in a mountainous landscape.",
+    "image_key": "dev-67-1-img0",
+    "modification_text": "train is having gray engine and coaches and not blue"
+  },
+  "ca36a35fa2227c71ba8ea317": {
+    "reference_caption": "Three white pelicans with orange beaks float on blue water.",
+    "edited_caption": "Two white pelicans with orange beaks float closer together on blue water.",
+    "image_key": "dev-18-1-img0",
+    "modification_text": "just two birds, closer"
+  },
+  "3e4754a885ce603befc57208": {
+    "reference_caption": "A black Dell laptop is shown front and center with its lid open, displaying the Windows 8 Start screen on its monitor against a plain white background.",
+    "edited_caption": "A black Dell laptop is shown from a different angle, displaying the Windows 8 Start screen on its monitor against a plain white background.",
+    "image_key": "dev-395-0-img1",
+    "modification_text": "The images show a laptop from different angles"
+  },
+  "b464129c7b0ec2e0d0d1b46f": {
+    "reference_caption": "An overhead photograph of golden-brown onion rings scattered on white parchment paper over a green wooden table.",
+    "edited_caption": "An overhead photograph of a fresh pizza on white parchment paper over a green wooden table, including a pizza cutter for scale.",
+    "image_key": "dev-104-3-img0",
+    "modification_text": "Change to a similar overhead photograph of a fresh pizza, must include pizza cutter for scale"
+  },
+  "c2626af566c4e9f3e74e20e5": {
+    "reference_caption": "A single dark seal lies on a sandy beach covering its face with its flipper against a blue sea background.",
+    "edited_caption": "A group of three dark seals lies side by side on a sandy beach facing the sky against a blue sea background.",
+    "image_key": "dev-29-2-img1",
+    "modification_text": "A group of three seals side by side facing the sky."
+  },
+  "08c7698fbac3e6b0b4c1c467": {
+    "reference_caption": "A layered deep dish pepperoni pizza stands on a wooden cutting board next to a green bowl of shredded cheese.",
+    "edited_caption": "A person kneads dough on a marble counter in a kitchen.",
+    "image_key": "dev-47-0-img1",
+    "modification_text": "Show person kneading dough on marble counter."
+  },
+  "2457c6b987fd95e8bbe5e5e1": {
+    "reference_caption": "Two manta rays swim underwater above a coral reef, accompanied by a small group of bright yellow fish in blue ocean water.",
+    "edited_caption": "A human diver swims underwater alongside one manta ray above a coral reef, accompanied by a small group of bright yellow fish in blue ocean water.",
+    "image_key": "dev-1044-1-img1",
+    "modification_text": "Human and one animal from a different species from the last two"
+  },
+  "d5714292c43cf035a9d24c4a": {
+    "reference_caption": "Several vultures and a crow gather around a dead animal carcass on a grassy patch near rocky terrain.",
+    "edited_caption": "A singular white-backed vulture stands focused on a grassy patch with a forest background and rocks.",
+    "image_key": "dev-133-2-img1",
+    "modification_text": "Change focus to a singular white-backed vulture, must include forest background and rocks"
+  },
+  "5855161a5c421a9e051d1949": {
+    "reference_caption": "A dark green and black Indian Railways WAM-1 electric locomotive numbered 20202 with a red stripe and yellow cattle guard sits on railway tracks.",
+    "edited_caption": "A modernized red and silver high-speed electric locomotive numbered 20202 with a sleek aerodynamic nose sits on railway tracks.",
+    "image_key": "dev-462-3-img1",
+    "modification_text": "Change the colors and style of the train."
+  },
+  "633104489f16858864fe4d8f": {
+    "reference_caption": "Two wooden sliding doors are mounted on a silver track against a white wall, revealing a living room interior in the background.",
+    "edited_caption": "A brown and a white cabinet stand side by side against a neutral wall in a room interior.",
+    "image_key": "dev-256-1-img1",
+    "modification_text": "Show the brown and white cabinet side by side."
+  },
+  "308b2cf7a2c7e396c5a38879": {
+    "reference_caption": "A plate of golden breaded calamari pieces served with a lemon wedge.",
+    "edited_caption": "A delicious pizza served with a pizza cutter on the plate.",
+    "image_key": "dev-104-1-img0",
+    "modification_text": "change into a pizza, add a cutter"
+  },
+  "2afc698938c2b5ccdd4331d0": {
+    "reference_caption": "A bathroom wall features a chrome towel rack holding brownish towels, adorned with a white ribbon, underneath three square framed pictures.",
+    "edited_caption": "A wooden door features a lock system instead of the towel hangers and pictures on the wall.",
+    "image_key": "dev-213-3-img0",
+    "modification_text": "Target with lock system in wooden door rather making with towel hangers"
+  },
+  "a570657ac537658a86c7bd4e": {
+    "reference_caption": "A brown Belgian Malinois dog with its tongue out lies on green grass outdoors.",
+    "edited_caption": "A brown Belgian Malinois dog with its body more turned to the left and looking upwards while lying on green grass.",
+    "image_key": "dev-144-0-img1",
+    "modification_text": "Dog with the body more turned to the left and looking upwards."
+  },
+  "3607badc9e758a483682819c": {
+    "reference_caption": "A sleeping brown and white puppy is resting its head on a white surface next to a stuffed toy.",
+    "edited_caption": "The same brown and white puppy is laying down on the floor in front of a house, facing another direction.",
+    "image_key": "dev-318-1-img0",
+    "modification_text": "The same dog laying down on the floor in front of a house and facing another direction."
+  },
+  "6625a0e21ef60a0306fe814d": {
+    "reference_caption": "A brown stingray glides over a sandy seabed in clear water, accompanied by a distant fish in the background.",
+    "edited_caption": "A straight top view underwater shows another gray more circular stingray with blue dots on it.",
+    "image_key": "dev-717-0-img0",
+    "modification_text": "Shows a straight top view underwater of another gray more circular stingray with blue dots on it."
+  },
+  "f907503b6d24691972df505f": {
+    "reference_caption": "Two metal safety pins, one closed and one open, are displayed vertically against a plain white background.",
+    "edited_caption": "Two smaller metal safety pins, both closed, are displayed vertically against a plain white background.",
+    "image_key": "dev-14-2-img0",
+    "modification_text": "both closed, smaller ones"
+  },
+  "078b2bebe779202b1defd0be": {
+    "reference_caption": "A single blue parrot perched on green palm fronds with foliage in the background.",
+    "edited_caption": "Two blue parrots sitting together on a branch, positioned head to head amidst green foliage.",
+    "image_key": "dev-209-1-img1",
+    "modification_text": "parrots sitting on a branch with head to head"
+  },
+  "4206446b500cbb4b36b8deae": {
+    "reference_caption": "A woman smiling while hugging a large black dog on a porch swing with a house in the background.",
+    "edited_caption": "An animal resting on a rock surface with a blurred effect.",
+    "image_key": "dev-37-3-img0",
+    "modification_text": "Replace entire content with one animal resting on rock surface with blurred effect"
+  },
+  "074a4959be2be27b832173dc": {
+    "reference_caption": "A light brown cocker spaniel puppy sleeps peacefully on a soft white blanket.",
+    "edited_caption": "A darker brown puppy sits with its head lifted up in a grey dog bed.",
+    "image_key": "dev-318-2-img0",
+    "modification_text": "darker puppy in grey dog bed, head lifted up"
+  },
+  "c0fa576a70ea0e5f4359346b": {
+    "reference_caption": "A bathroom corner features a white corner bathtub decorated with candles, flowers, and towels in a neutral-colored room.",
+    "edited_caption": "A bathroom corner features a counter with two sinks in a neutral-colored room.",
+    "image_key": "dev-213-2-img0",
+    "modification_text": "Show a counter with two sinks."
+  },
+  "b3ca3663fba2f69e56bcf546": {
+    "reference_caption": "A close-up photograph of a green wine bottle featuring a white label with text and silhouettes of three thieves on a kitchen counter.",
+    "edited_caption": "A close-up photograph of a red to-go coffee cup with a Starbucks sleeve resting on a kitchen counter.",
+    "image_key": "dev-364-2-img1",
+    "modification_text": "The target photo is a red to-go coffee cup with a starbucks sleeve."
+  },
+  "7f4a927a2103fdb4e688efee": {
+    "reference_caption": "A brown ray fish with distinct pattern markings swims against a pale blue background.",
+    "edited_caption": "A brown ray fish with distinct pattern markings swims against a plain white background.",
+    "image_key": "dev-276-0-img0",
+    "modification_text": "Put brown animal on white background."
+  },
+  "31d7e6427dfb705df8b4f98c": {
+    "reference_caption": "A light blue wall features a silver towel bar holding two rolled white towels tied with a burlap ribbon and a red-and-white checkered heart ornament.",
+    "edited_caption": "A light blue wall features a silver towel bar holding a folded sweatshirt tied with a burlap ribbon and a red-and-white checkered heart ornament.",
+    "image_key": "dev-213-0-img0",
+    "modification_text": "Fold the sweatshirt."
+  },
+  "33bbbda6ed8161047800577e": {
+    "reference_caption": "A brown Doberman dog stands alert on a grassy cliffside overlooking the blue sea under a cloudy sky.",
+    "edited_caption": "A black and brown dog lays in the grass with a small red ball at his feet on a coastal cliffside.",
+    "image_key": "dev-184-2-img0",
+    "modification_text": "The target photo is of a black and brown dog laying in the grass with a small red ball at his feet."
+  },
+  "eee8e679c7e27088c78fe836": {
+    "reference_caption": "A group of black and white penguins stand on an ice floe near water.",
+    "edited_caption": "A single pelican is flying across the water.",
+    "image_key": "dev-538-3-img0",
+    "modification_text": "Transform to only one pelican flying across water"
+  },
+  "ab3a877080fc6af37819ba0b": {
+    "reference_caption": "A person kneading dough on a dark granite countertop with a metal bowl in the background.",
+    "edited_caption": "Many crabs on a dark granite countertop with a metal bowl in the background.",
+    "image_key": "dev-227-1-img1",
+    "modification_text": "Show many crabs."
+  },
+  "a6b126927b4a966761938fcf": {
+    "reference_caption": "Four vultures and a black bird gather around an animal carcass on grassy ground near rocky terrain.",
+    "edited_caption": "A large dark brown bird with a red beak stands on top of a wooden fence near grassy ground and rocky terrain.",
+    "image_key": "dev-133-2-img1",
+    "modification_text": "The target photo has a large dark brown bird with a red beak standing on top of a wooden fence."
+  },
+  "8d454b1239da5798aa25ad08": {
+    "reference_caption": "A four-poster canopy bed with white quilted bedding is centered in a room with pale walls and a wooden bedside table.",
+    "edited_caption": "Two chairs are placed in front of the four-poster canopy bed with white quilted bedding in a room with pale walls.",
+    "image_key": "dev-134-2-img1",
+    "modification_text": "Has two chairs in front of the bed"
+  },
+  "1b8bc1a55df96baa96e8ceca": {
+    "reference_caption": "A black cordless mobile phone rests on a small red wooden deck chair stand, accompanied by a blue deck chair on a white background.",
+    "edited_caption": "A wide space keyboard phone rests on a small red wooden deck chair stand, accompanied by a blue deck chair on a white background.",
+    "image_key": "dev-233-0-img1",
+    "modification_text": "Target on wide space keyboard phone instead of showing cordless mobile"
+  },
+  "b4b6ae0738f90f99ad8ddf1d": {
+    "reference_caption": "A brown puppy with a dark collar sitting in the grass.",
+    "edited_caption": "A brown puppy with a lime green collar sitting in the grass.",
+    "image_key": "dev-288-2-img1",
+    "modification_text": "Put a lime green collar on the dog looking to the right."
+  },
+  "11cc014377fbe4cddc916489": {
+    "reference_caption": "A small white Chihuahua puppy stands on a red velvet blanket in front of a leopard print background.",
+    "edited_caption": "A small white Chihuahua puppy is lying down on a white blanket, looking directly at the camera in front of a leopard print background.",
+    "image_key": "dev-461-0-img0",
+    "modification_text": "Change the blanket to white and have the dog laying down looking at the camera."
+  },
+  "7ba0d26c7d0dcf293b4d2472": {
+    "reference_caption": "Four fluffy chow chow puppies in light cream, grey, and brown colors sit huddled together on a dark tufted leather chair.",
+    "edited_caption": "A single fluffy chow chow puppy stands against a plain gray background.",
+    "image_key": "dev-1017-0-img1",
+    "modification_text": "Dog stands against a plain gray background."
+  },
+  "361c2d6a33da045edcae0c4b": {
+    "reference_caption": "A dwarf hamster with an injured and infected right ear stands against a blue background.",
+    "edited_caption": "A gray dog stands alongside similarly sized puppies against a blue background.",
+    "image_key": "dev-217-0-img1",
+    "modification_text": "Shows a gray dog with similarly sized puppies."
+  },
+  "7348703da0dc122b745c1eac": {
+    "reference_caption": "A large black dog sits on the grass next to a woman wearing a blue tank top and jeans.",
+    "edited_caption": "A group of dogs running away from the camera on a grassy ground.",
+    "image_key": "dev-987-1-img0",
+    "modification_text": "Target on group of dogs running away from camera in grass ground instead showing one with woman"
+  },
+  "6ad43b5d67d1f2bcd58cfd17": {
+    "reference_caption": "A light-yellow Labrador retriever wearing a camouflage vest sits upright in a field of dry leaves, holding a duck in its mouth.",
+    "edited_caption": "A smaller light-yellow Labrador retriever wearing a camouflage vest lies down on concrete, holding a duck in its mouth.",
+    "image_key": "dev-345-1-img0",
+    "modification_text": "Smaller dog lying on the concrete."
+  },
+  "50a29bba8870b66350c4ed51": {
+    "reference_caption": "Two yellow lab dogs stand in the back of a pickup truck against an outdoor field background under a cloudy sky.",
+    "edited_caption": "Three yellow lab dogs sit side by side in the back of a pickup truck, wearing black medals on their necks, against an outdoor field background under a cloudy sky.",
+    "image_key": "dev-341-0-img1",
+    "modification_text": "Three dogs sitting side by side and wearing black medals on its neck."
+  },
+  "007497c04cb8a703c8b562f6": {
+    "reference_caption": "A small beagle puppy with brown, black, and white fur lies on a white blanket, looking forward with large dark eyes.",
+    "edited_caption": "A small beagle puppy with white, black, and light fur lies on a white blanket, looking forward with large dark eyes.",
+    "image_key": "dev-501-3-img1",
+    "modification_text": "The main color of the face has changed from brown to white."
+  },
+  "26787a17d7f2d9d80dab62ac": {
+    "reference_caption": "A gorilla sits on grass eating from a paper bag against a rocky background with a banana leaf overhead.",
+    "edited_caption": "A closer photo shows the gorilla facing the other direction while eating from a paper bag on the grass.",
+    "image_key": "dev-169-0-img0",
+    "modification_text": "Facing the other direction, closer photo"
+  },
+  "b0af6e6f3211fd898a3cafcb": {
+    "reference_caption": "A top-down view shows cookie dough with chocolate chips inside a food processor with a spatula, resting on a light wooden table.",
+    "edited_caption": "A top-down view shows cookie dough with chocolate chips inside a food processor with a spatula, surrounded by whole fruits and vegetables on a wooden table.",
+    "image_key": "dev-337-2-img0",
+    "modification_text": "Add whole fruit or vegetables around"
+  },
+  "2364dc5bd359d856ad0e123e": {
+    "reference_caption": "A black, white, and tan Cavalier King Charles Spaniel runs energetically across a green lawn outdoors.",
+    "edited_caption": "A black, white, and tan Cavalier King Charles Spaniel leans on the grass on a sunny day.",
+    "image_key": "dev-752-0-img0",
+    "modification_text": "Dog leans on the grass on a sunny day."
+  },
+  "699905ba8687a725ba0a5e4b": {
+    "reference_caption": "A fluffy white Samoyed dog stands on snow in a forest background, with its tongue out.",
+    "edited_caption": "A fluffy white Samoyed dog sits on snow in a forest background, with another dog sitting on its back.",
+    "image_key": "dev-11-1-img0",
+    "modification_text": "The dog has sat down and there is another dog on its back."
+  },
+  "336538a3040c9e04324e74e1": {
+    "reference_caption": "A black and white border collie jumps high in the air in a grassy outdoor field, catching a pink and green toy in its mouth.",
+    "edited_caption": "A group of dogs rests together with their backs turned inside a cozy indoor bed.",
+    "image_key": "dev-346-3-img1",
+    "modification_text": "Make out with group of dogs showing back in bed rather making with one in outdoor"
+  },
+  "1df33a33e805350a24f57dc7": {
+    "reference_caption": "A brown and black border terrier dog sitting against a plain white background.",
+    "edited_caption": "A brown and black border terrier dog standing against a plain white background.",
+    "image_key": "dev-295-2-img0",
+    "modification_text": "The dog is now standing instead of sitting"
+  },
+  "c8841d2e209f6080f52ce5df": {
+    "reference_caption": "A beagle dog wearing a black muzzle swims in clear water with pebbles visible on the bottom.",
+    "edited_caption": "A golden retriever stands on a wooden surface outside.",
+    "image_key": "dev-1013-3-img1",
+    "modification_text": "Change the type of dog and have it standing on wood outside."
+  },
+  "62b3fdbdbecaf167c2e93486": {
+    "reference_caption": "Two stingrays swimming underwater over a rocky coral reef.",
+    "edited_caption": "One stingray swimming to the left over the reef.",
+    "image_key": "dev-1044-3-img1",
+    "modification_text": "The target photo has one stingray swimming to the left over the reef."
+  },
+  "12de4d5db89fc1c5c0a00a37": {
+    "reference_caption": "Two large borzoi dogs playing and splashing in shallow water near a grassy bank.",
+    "edited_caption": "Two borzoi dogs and a woman walking together near a body of water.",
+    "image_key": "dev-907-3-img1",
+    "modification_text": "Two dogs and a woman, walking"
+  },
+  "d97786d908ffc11576d47430": {
+    "reference_caption": "Three diaper pins with plastic animal charms, including a pink and green turtle and two white ducks, lie on a white surface.",
+    "edited_caption": "A plate of seafood made up of crab legs is displayed.",
+    "image_key": "dev-81-2-img0",
+    "modification_text": "Display a plate of seafood made up of crab legs."
+  },
+  "27a146a32dd2d2f56dcfaf3b": {
+    "reference_caption": "A wide outdoor shot of a grassy field with a large group of brown baboons foraging on the reddish dirt, with a foggy forest in the background.",
+    "edited_caption": "A wide outdoor shot of an old church amidst stone ruins on a grassy field, under a foggy sky with a distant forest background.",
+    "image_key": "dev-82-3-img1",
+    "modification_text": "Change to an old church amidst ruins"
+  },
+  "0c7fe0057886460bfd9a32ca": {
+    "reference_caption": "A black gorilla sits on the grass holding a baby gorilla against its chest, set against a blurry green background.",
+    "edited_caption": "A black gorilla sits alone on the grass with one hand resting on the floor, set against a blurry green background.",
+    "image_key": "dev-327-1-img0",
+    "modification_text": "Remove the puppy and make the monkey sit with one hand on the floor."
+  },
+  "f1b7060450949636396775a6": {
+    "reference_caption": "A freshly baked pizza with a slice being lifted away, topped with cheese, pepperoni, black olives, green bell peppers, and onions, on a wooden board.",
+    "edited_caption": "A freshly baked pizza with green bell peppers shot from another angle, showing melted cheese, pepperoni, and black olives on a wooden board.",
+    "image_key": "dev-23-3-img1",
+    "modification_text": "A pizza with green bell pepers shot by another angle."
+  },
+  "b88ae759f2fee57234c7989d": {
+    "reference_caption": "A single Nike running shoe with a purple and orange knit upper, white swoosh, and white sole, shown against a plain white background.",
+    "edited_caption": "A single running shoe of another brand that is red with black designs, shown against a plain white background.",
+    "image_key": "dev-223-3-img1",
+    "modification_text": "Shows one running shoe of another brand that is red with black designs."
+  },
+  "191b1a72c6b0bf465f6b232f": {
+    "reference_caption": "A small brindle French Bulldog puppy stands on a paved path outdoors, looking toward the left.",
+    "edited_caption": "A small brindle French Bulldog puppy wearing a vest stands on a paved path outdoors, turned to the other side.",
+    "image_key": "dev-367-0-img0",
+    "modification_text": "Dog turned to the other side and wearing a vest."
+  },
+  "aeaa120a990171c7f0085c16": {
+    "reference_caption": "A long blue, white, and yellow electric train locomotive sits parked on tracks outdoors in front of industrial buildings.",
+    "edited_caption": "A long blue, white, and yellow electric train loaded with goods is parked on tracks outdoors against a clear sky.",
+    "image_key": "dev-328-3-img1",
+    "modification_text": "Eliminate buildings and let the train transport goods"
+  },
+  "af0a303a1a93131c68808a71": {
+    "reference_caption": "A light blue snowplow truck with a salt spreader is parked on a snowy street in front of a brick apartment building.",
+    "edited_caption": "A black snowplow truck with a salt spreader is parked on a snowy street in front of a brick apartment building.",
+    "image_key": "dev-704-3-img1",
+    "modification_text": "The color of the boklaine has changed from blue to black."
+  },
+  "224bf2659e92a06dd1505386": {
+    "reference_caption": "Several bright yellow lemons and lemon slices with green leaves are arranged on a rustic wooden table.",
+    "edited_caption": "Several bright yellow lemons and lemon slices with green leaves are arranged against a clean, neutral background.",
+    "image_key": "dev-349-1-img0",
+    "modification_text": "Make the background neutral"
+  },
+  "ae2370beb0d832eaa88d9073": {
+    "reference_caption": "Two brindle and brown greyhounds run swiftly across a grassy yard with a paved walkway in the background.",
+    "edited_caption": "Two brindle and brown greyhounds stand and relax calmly in front of a house on the grass.",
+    "image_key": "dev-167-1-img1",
+    "modification_text": "Animals hang out in front of the house."
+  },
+  "ee17ead9390d779628161944": {
+    "reference_caption": "A detailed outdoor view of a mosque entrance arch with Arabic script signs above and background minarets.",
+    "edited_caption": "A detailed outdoor view of a mosque entrance arch with Arabic script signs above and background minarets, decorated with patterns, rugs, and pillows.",
+    "image_key": "dev-1026-3-img1",
+    "modification_text": "Decorate the room in patterns rugs and pillows."
+  },
+  "802d83b8cf79021c7be50c3d": {
+    "reference_caption": "A light beige, wire-haired terrier dog with a shaggy coat sits facing forward against a plain white background.",
+    "edited_caption": "A light beige, wire-haired terrier dog with a shaggy coat lies down facing forward on a natural floor.",
+    "image_key": "dev-274-1-img1",
+    "modification_text": "Remove the white background and make the dog lay down."
+  },
+  "3ca8a696d92ddc5dbfcb1435": {
+    "reference_caption": "Two green parrots with red markings sit closely together on a wooden branch amidst lush green foliage.",
+    "edited_caption": "Two parrots of different species with distinct colorations sit together on a wooden branch surrounded by green foliage.",
+    "image_key": "dev-404-1-img0",
+    "modification_text": "parrot of two different species sitting on a branch"
+  },
+  "3facf3529c92ee7e68910747": {
+    "reference_caption": "A white bookshelf with four open shelves and two bottom drawers stands against a plain background.",
+    "edited_caption": "A white bookshelf with brown wood on top features angled shelving and two bottom drawers against a plain background.",
+    "image_key": "dev-317-0-img0",
+    "modification_text": "Change the angle and style of the shelving and add brown wood to the top."
+  },
+  "16f77d6b8b1eb57ceeadc150": {
+    "reference_caption": "Several zebras and a lion stand in a dry golden grassy field with distant hills under a pale sky.",
+    "edited_caption": "Many zebras stand turned away from the camera in a greener grassy field with distant hills under a pale sky.",
+    "image_key": "dev-547-2-img0",
+    "modification_text": "many zebras, turned away from camera, greener grass"
+  },
+  "647e200be88d2abe757908b8": {
+    "reference_caption": "A white wooden cabinet featuring open shelves, wicker baskets, and drawers against a neutral background.",
+    "edited_caption": "A large empty white wooden shelf against a white background.",
+    "image_key": "dev-317-1-img1",
+    "modification_text": "A large shelf empty in a white background."
+  },
+  "0a676633a91b0ad5b4a1664d": {
+    "reference_caption": "A close-up shot of a large metal sculpture of two dung beetles rolling a dung ball on a paved stone circle outdoors.",
+    "edited_caption": "A far away shot of a large metal sculpture of two dung beetles rolling a dung ball with trees visible in the background.",
+    "image_key": "dev-198-1-img0",
+    "modification_text": "Take a far away shot showing trees behind scene"
+  },
+  "1e0b9851b27368d57f03818f": {
+    "reference_caption": "Two warthogs resting on sandy ground beneath sparse branches in a bright outdoor environment.",
+    "edited_caption": "One hippopotamus with its baby resting on sandy ground beneath sparse branches with a blurred background effect.",
+    "image_key": "dev-203-1-img0",
+    "modification_text": "Target on one hypopotamus with its baby with blurred background effect"
+  },
+  "147a47b57b231533250f3dc1": {
+    "reference_caption": "A single giant panda lies on a rock ledge amidst green foliage, looking toward the camera.",
+    "edited_caption": "Two giant pandas lie together on a rock ledge amidst green foliage, with the smallest paw touching the face of the largest.",
+    "image_key": "dev-230-0-img1",
+    "modification_text": "One more panda and the smallest paw touching the face of the largest."
+  },
+  "c84cf5575968f366b1a753aa": {
+    "reference_caption": "A modern bathroom featuring a white freestanding bathtub, a dark floor, a bench with magazines, and a standing lamp.",
+    "edited_caption": "A tea room setup featuring wooden chairs and black round tables instead of the bathtub, with a dark floor and a standing lamp.",
+    "image_key": "dev-506-3-img0",
+    "modification_text": "remove the bathtub, instead show a tea room setup with wooden chairs and black round tables"
+  },
+  "6836b236bd732df73fe8697f": {
+    "reference_caption": "Two beagles playing with a toy goose on a gray couch.",
+    "edited_caption": "Two beagles lying on a bedspread.",
+    "image_key": "dev-523-1-img1",
+    "modification_text": "two dogs lying on a bedspread instead of two dogs playing with a toy on the couch"
+  },
+  "0f629f1e3be4c5ae77c28aab": {
+    "reference_caption": "A man in a green shirt and brown cap walks across a snowy glacier landscape surrounded by multiple dogs and dog houses in the distance.",
+    "edited_caption": "Dogs pull a red sled across a snowy glacier landscape alongside a man in a green shirt and brown cap.",
+    "image_key": "dev-20-1-img1",
+    "modification_text": "Dog pull the red sled."
+  },
+  "bd18ac149732a3fd4d06aa93": {
+    "reference_caption": "Several female graduates in red caps and gowns walk indoors amidst a blurred crowd.",
+    "edited_caption": "Two men in focus replace the girls in red caps and gowns, amidst a blurred crowd indoors.",
+    "image_key": "dev-306-0-img1",
+    "modification_text": "two men are in focus not girls in red"
+  },
+  "ac66a2a00a61a377bb42eb78": {
+    "reference_caption": "A close-up photograph of a brown and white puppy with heterochromia, featuring one bright blue eye and one dark eye, looking up against a blurred green outdoor background.",
+    "edited_caption": "A close-up photograph of a different dog with a toy next to it, against a blurred green outdoor background.",
+    "image_key": "dev-224-2-img1",
+    "modification_text": "It's a different dog and there's also a toy"
+  },
+  "df442de8d64197d4b9310e6a": {
+    "reference_caption": "Two women photograph a standing brown dingo on a dirt roadside beside an asphalt road in an open, dry landscape.",
+    "edited_caption": "Two women photograph a standing brown dingo with its mouth open on a dirt roadside beside an asphalt road in an open, dry landscape.",
+    "image_key": "dev-181-0-img1",
+    "modification_text": "Brown dog opens its mouth."
+  },
+  "efe182092833c976258f3098": {
+    "reference_caption": "A safety pin with a screwdriver as one side sits against a plain white background.",
+    "edited_caption": "One open and one closed white safety pin lie against a plain white background.",
+    "image_key": "dev-43-1-img0",
+    "modification_text": "one open and one closed white pin instead of one open white pin and screwdriver"
+  },
+  "6a519f529d8cab4cf5d29248": {
+    "reference_caption": "A light brown golden retriever puppy sleeps curled up on a tiled floor.",
+    "edited_caption": "A fluffier golden retriever puppy lies on a tiled floor, holding an object in its paws and biting it.",
+    "image_key": "dev-318-1-img1",
+    "modification_text": "Furier dog, holding something in its paws and biting."
+  },
+  "2a36ba39af7d2a9ef808062c": {
+    "reference_caption": "A wall-mounted television and shelf are positioned above a bed inside a carpeted bedroom with beige walls.",
+    "edited_caption": "Framed pictures are hung on the beige wall above towels inside a bedroom with a bed and carpet.",
+    "image_key": "dev-152-0-img1",
+    "modification_text": "Hang pictures above towels."
+  },
+  "92ad13380c57eca0ff432189": {
+    "reference_caption": "Two mountain goats stand and lie on a rocky cliff outcrop overlooking a hilly landscape.",
+    "edited_caption": "Two hyenas recline together against a fallen tree on a rocky cliff outcrop overlooking a hilly landscape.",
+    "image_key": "dev-720-0-img1",
+    "modification_text": "Remove mountain goats, Add two hyenas reclining together against a fallen tree"
+  },
+  "2354fa71a810b217f4c10578": {
+    "reference_caption": "A clear glass beaker with volume markings and text stands against a gradient background.",
+    "edited_caption": "A close-up view of the clear glass beaker with volume markings against a solid background.",
+    "image_key": "dev-131-1-img1",
+    "modification_text": "zoom in the container, remove the background completely"
+  },
+  "206a5a60ac7d8f84ccc35384": {
+    "reference_caption": "A bottle of Christian Dior Ambre Nuit cologne with its white cylindrical packaging box on a plain white background.",
+    "edited_caption": "A bottle of Christian Dior Ambre Nuit perfume with its white cylindrical packaging box on a plain white background.",
+    "image_key": "dev-897-2-img0",
+    "modification_text": "parfume"
+  },
+  "a4fbdf383a6dd18c76cf2ed2": {
+    "reference_caption": "A dog sled team of several huskies running across a vast snow-covered field under a blue sky, led by a person on a sled.",
+    "edited_caption": "Several cute dogs on a sled team running across a vast snow-covered field under a blue sky, led by a person on a sled.",
+    "image_key": "dev-537-2-img0",
+    "modification_text": "dogs cute"
+  },
+  "50eebccbc2101b5a41f46f3a": {
+    "reference_caption": "A gray short-sleeved t-shirt featuring a stylized illustration of stacked hats, goggles, and the text ONE PIECE against a plain light gray background.",
+    "edited_caption": "A gray short-sleeved t-shirt featuring a stylized illustration of stacked hats, goggles, and the text ONE PIECE, set against a sunny beach with two dogs.",
+    "image_key": "0e5672d0d8572eba",
+    "modification_text": "Change the setting to a sunny beach with two dogs"
+  },
+  "7b4ccede48bf4d6882eb2204": {
+    "reference_caption": "A gray t-shirt featuring a stylized graphic of three overlapped hats with goggles and the text ONE PIECE below it against a plain light gray background.",
+    "edited_caption": "A gray t-shirt featuring a stylized graphic of three overlapped hats with goggles and the text ONE PIECE below it against a plain light gray background.",
+    "image_key": "0e5672d0d8572eba",
+    "modification_text": "one piece"
+  }
+}
